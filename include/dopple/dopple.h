@@ -50,8 +50,8 @@
 #ifndef DOPPLE_DOCUMENTATION_SKIP_SECTION
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MAJOR       0
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MINOR       0
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    4
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        4
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    5
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        5
 #endif /* !DOPPLE_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -92,7 +92,7 @@
 
 #define DOPPLE_VER_MAJOR        0
 #define DOPPLE_VER_MINOR        0
-#define DOPPLE_VER_PATCH        3
+#define DOPPLE_VER_PATCH        4
 #define DOPPLE_VER_ALPHABETA    0x41
 
 #define DOPPLE_VER \
@@ -105,6 +105,10 @@
 
 #define SISTOOL_DOPPLE_VER      DOPPLE_VER
 #define DOPPLE_VER_REVISION     DOPPLE_VER_PATCH
+
+/** Default Git remote name used when no repository owner can be inferred.
+ */
+#define DOPPLE_DEFAULT_REMOTE_NAME      "origin"
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -167,6 +171,29 @@ dopple_version(void);
  */
 dopple_rc_t
 dopple_infer_clone_uri(
+    const char* spec
+,   cstring_t*  dest
+);
+
+/** Infer the primary remote name from the repository owner.
+ *
+ * The owner is the first path segment after the host in a forge-style
+ * `host/owner/repo` form (after scheme inference). scp-like SSH forms
+ * (`[user@]host:owner/repo`) are treated the same. Local paths and
+ * `file:` URIs yield @c DOPPLE_DEFAULT_REMOTE_NAME (`origin`). Owner-
+ * translations from configuration and CLI overrides land in later cuts.
+ *
+ * @param spec Repository specification. Must not be NULL or empty;
+ * @param dest Destination string. Must not be NULL; must be initialised
+ *   (e.g. from @c cstring_t_DEFAULT). On success, previous contents are
+ *   replaced;
+ *
+ * @retval DOPPLE_RC_SUCCESS @a dest holds the inferred remote name;
+ * @retval DOPPLE_RC_INVALID_ARGUMENT @a spec or @a dest is invalid;
+ * @retval DOPPLE_RC_OUT_OF_MEMORY allocation failed;
+ */
+dopple_rc_t
+dopple_infer_remote_name(
     const char* spec
 ,   cstring_t*  dest
 );

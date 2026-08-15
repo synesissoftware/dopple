@@ -415,6 +415,8 @@ endif(UNIX)
 
 add_library(dopple STATIC
 	src/lib/dopple.c
+	src/lib/internal.c
+	src/lib/remote.c
 	src/lib/uri.c
 )
 
@@ -478,6 +480,12 @@ if(BUILD_TESTING)
 		>
 	)
 
+	# ##########################################
+	# dopple_test
+
+	message("-- enabled building of unit tests ...")
+
+
 	add_executable(dopple_test
 		test/unit/test.unit.skeleton/entry.c
 	)
@@ -495,6 +503,30 @@ if(BUILD_TESTING)
 	)
 
 	add_test(NAME dopple_test COMMAND dopple_test)
+
+	# ##########################################
+	# dopple_test.unit.remote.infer
+
+	add_executable(dopple_test.unit.remote.infer
+		test/unit/test.unit.remote.infer/entry.c
+	)
+
+	target_compile_options(dopple_test.unit.remote.infer
+		PRIVATE
+			${DOPPLE_COMMON_COMPILE_OPTIONS_}
+	)
+
+	target_link_libraries(dopple_test.unit.remote.infer
+		PRIVATE
+			dopple
+			xTests::core
+			$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+	)
+
+	add_test(NAME dopple_test.unit.remote.infer COMMAND dopple_test.unit.remote.infer)
+
+	# ##########################################
+	# dopple_test.unit.uri.infer
 
 	add_executable(dopple_test.unit.uri.infer
 		test/unit/test.unit.uri.infer/entry.c

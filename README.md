@@ -39,10 +39,10 @@ capably than stock `git clone`. Planned behaviours include:
 * coloured, highly discoverable output via **woad** (not ready yet; will be
   by the time that cut lands);
 
-This **0.0.3** cut ships **URI scheme inference**: a succinct host/path such as
-`github.com/synesissoftware/xqsr3` is expanded to
-`https://github.com/synesissoftware/xqsr3`. **git-dopple** prints the
-inferred clone URI; clone behaviour lands in a later cut.
+This **0.0.4** cut infers the clone URI scheme and the primary remote name
+from the repository owner (e.g. `github.com/synesissoftware/xqsr3` → URI
+`https://github.com/synesissoftware/xqsr3`, remote `synesissoftware`).
+**git-dopple** prints both; clone behaviour lands in a later cut.
 
 
 ## Documentation
@@ -81,7 +81,7 @@ Defect reports, feature requests, and pull requests are welcome on [the
 
 ### Dependencies
 
-At **0.0.3** **dopple** / **git-dopple** depend on:
+At **0.0.4** **dopple** / **git-dopple** depend on:
 
 * [**2be**](https://github.com/synesissoftware/2be);
 * [**b64**](https://github.com/synesissoftware/b64) — temporary explicit locate

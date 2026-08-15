@@ -1,6 +1,12 @@
 # dopple - Changes <!-- omit in toc -->
 
 
+## 0.0.4 - 16th August 2026
+
+* Added `dopple_infer_remote_name()`: primary remote is the repository owner (e.g. `synesissoftware` from `github.com/synesissoftware/xqsr3`); local/`file:` forms yield `origin`;
+* **git-dopple** prints the inferred clone URI and remote name; clone is still not implemented;
+
+
 ## 0.0.3 - 16th August 2026
 
 * Added `dopple_infer_clone_uri()`: prefix `https://` on succinct `host/path` forms (e.g. `github.com/synesissoftware/xqsr3`); leave schemes, scp-like SSH, and local paths unchanged;

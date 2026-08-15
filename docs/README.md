@@ -10,11 +10,11 @@
 
 ## Status
 
-**0.0.3** infers a clone URI scheme so `github.com/owner/repo` becomes
-`https://github.com/owner/repo`. Existing schemes, scp-like SSH forms, and
-local paths are left unchanged. **git-dopple** prints the inferred URI;
-clone is not implemented yet. **Pantheios** is initialised via
-**Pantheios.Extras.Main**.
+**0.0.4** infers the primary remote name from the repository owner (e.g.
+`synesissoftware` from `github.com/synesissoftware/xqsr3`). Local paths and
+`file:` URIs keep Git’s default `origin`. Owner-translations from
+**~/.sis_dopple** and CLI overrides are not applied yet. Clone is not
+implemented; **git-dopple** prints the inferred URI and remote name.
 
 
 ## Intended product
@@ -31,9 +31,8 @@ expanded as flags and behaviours land; **doc/git-dopple.1** is a skeleton
 from **0.0.1**. **.cursor/** and **scripts/** stay out of the published tree
 until after v0.1.
 
-Cut order from **0.0.3**:
+Cut order from **0.0.4**:
 
-* remote-name inference;
 * **~/.sis_dopple** owner-translations;
 * command-line overrides of those translations;
 * clone via **libgit2**;

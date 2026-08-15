@@ -51,6 +51,8 @@
 
 #include <dopple/dopple.h>
 
+#include "internal.h"
+
 #include <stddef.h>
 #include <string.h>
 
@@ -58,26 +60,6 @@
 /* /////////////////////////////////////////////////////////////////////////
  * helpers
  */
-
-static
-dopple_rc_t
-map_cstring_rc_(
-    CSTRING_RC rc
-)
-{
-    switch (rc)
-    {
-    case CSTRING_RC_SUCCESS:
-
-        return DOPPLE_RC_SUCCESS;
-    case CSTRING_RC_OUTOFMEMORY:
-
-        return DOPPLE_RC_OUT_OF_MEMORY;
-    default:
-
-        return DOPPLE_RC_INVALID_ARGUMENT;
-    }
-}
 
 static
 int
@@ -228,7 +210,7 @@ assign_spec_(
 ,   const char* spec
 )
 {
-    return map_cstring_rc_(cstring_assign(dest, spec));
+    return dopple_map_cstring_rc_(cstring_assign(dest, spec));
 }
 
 static
@@ -238,14 +220,14 @@ assign_https_(
 ,   const char* spec
 )
 {
-    dopple_rc_t const rc = map_cstring_rc_(cstring_assign(dest, "https://"));
+    dopple_rc_t const rc = dopple_map_cstring_rc_(cstring_assign(dest, "https://"));
 
     if (DOPPLE_RC_SUCCESS != rc)
     {
         return rc;
     }
 
-    return map_cstring_rc_(cstring_append(dest, spec));
+    return dopple_map_cstring_rc_(cstring_append(dest, spec));
 }
 
 

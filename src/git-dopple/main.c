@@ -111,6 +111,7 @@ run(const clasp_arguments_t* args)
         const clasp_slice_t spec_slice = args->values[0].value;
         cstring_t           spec       = cstring_t_DEFAULT;
         cstring_t           uri        = cstring_t_DEFAULT;
+        cstring_t           remote     = cstring_t_DEFAULT;
         dopple_rc_t         rc;
 
         if (CSTRING_RC_SUCCESS != cstring_createLen(&spec, spec_slice.ptr, spec_slice.len))
@@ -135,6 +136,25 @@ run(const clasp_arguments_t* args)
             ,   spec.ptr
             );
 
+            cstring_destroy(&remote);
+            cstring_destroy(&uri);
+            cstring_destroy(&spec);
+
+            return EXIT_FAILURE;
+        }
+
+        rc = dopple_infer_remote_name(spec.ptr, &remote);
+
+        if (DOPPLE_RC_SUCCESS != rc)
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: failed to infer remote name from '%s'\n"
+            ,   SIS_DOTSTAR(args->programName)
+            ,   spec.ptr
+            );
+
+            cstring_destroy(&remote);
             cstring_destroy(&uri);
             cstring_destroy(&spec);
 
@@ -142,8 +162,10 @@ run(const clasp_arguments_t* args)
         }
 
         fprintf(stdout, "%s\n", uri.ptr);
+        fprintf(stdout, "remote: %s\n", remote.ptr);
         fflush(stdout);
 
+        cstring_destroy(&remote);
         cstring_destroy(&uri);
         cstring_destroy(&spec);
     }
@@ -219,6 +241,7 @@ main_clasp(clasp_arguments_t const* args)
         ,   "%.*s: missing repository; use --help for usage\n"
         ,   SIS_DOTSTAR(args->programName)
         );
+
         return EXIT_FAILURE;
     case 1:
 
@@ -231,6 +254,8 @@ main_clasp(clasp_arguments_t const* args)
         ,   SIS_DOTSTAR(args->programName)
         ,   SIS_DOTSTAR(args->values[1].value)
         );
+
+        return EXIT_FAILURE;
     }
 
 

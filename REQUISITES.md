@@ -4,7 +4,7 @@
 ## Table of Contents <!-- omit in toc -->
 
 - [Introduction](#introduction)
-- [Required at 0.0.3](#required-at-003)
+- [Required at 0.0.4](#required-at-004)
   - [Installation by CMake](#installation-by-cmake)
     - [STLSoft](#stlsoft)
     - [2be](#2be)
@@ -34,7 +34,7 @@
 **dopple** is a C library and the **git-dopple** program, implemented under
 [**src/**](./src/) and [**include/dopple/**](./include/dopple/).
 
-At **0.0.3** **CMakeLists.txt** locates the packages below. **STLSoft** is
+At **0.0.4** **CMakeLists.txt** locates the packages below. **STLSoft** is
 located first so **STLSOFT** / **$ENV{STLSOFT}** wins over
 `find_dependency(STLSoft)` from other packages. **b64** is located
 immediately before **Pantheios** because the installed **pantheios** config
@@ -51,7 +51,7 @@ is required (header-only CMake package). **libgit2** is discovered via
 pkg-config. **tomlc17** is discovered as header + library.
 
 
-## Required at 0.0.3
+## Required at 0.0.4
 
 
 ### Installation by CMake
