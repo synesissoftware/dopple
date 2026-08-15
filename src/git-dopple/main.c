@@ -52,6 +52,7 @@
 #include <dopple/dopple.h>
 
 #include <clasp/clasp.h>
+#include <clasp/main.h>
 
 #include <sistools/common/usage.h>
 
@@ -102,10 +103,68 @@ static clasp_alias_t const Aliases[] = {
 
 static
 int
-run(
-    const clasp_arguments_t*    args,
-    const clasp_alias_t*        aliases
-)
+run(const clasp_arguments_t* args)
+{
+    /* handle values */
+
+    {
+        const clasp_slice_t spec_slice = args->values[0].value;
+        cstring_t           spec       = cstring_t_DEFAULT;
+        cstring_t           uri        = cstring_t_DEFAULT;
+        dopple_rc_t         rc;
+
+        if (CSTRING_RC_SUCCESS != cstring_createLen(&spec, spec_slice.ptr, spec_slice.len))
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: out of memory\n"
+            ,   SIS_DOTSTAR(args->programName)
+            );
+
+            return EXIT_FAILURE;
+        }
+
+        rc = dopple_infer_clone_uri(spec.ptr, &uri);
+
+        if (DOPPLE_RC_SUCCESS != rc)
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: failed to infer clone URI from '%s'\n"
+            ,   SIS_DOTSTAR(args->programName)
+            ,   spec.ptr
+            );
+
+            cstring_destroy(&uri);
+            cstring_destroy(&spec);
+
+            return EXIT_FAILURE;
+        }
+
+        fprintf(stdout, "%s\n", uri.ptr);
+        fflush(stdout);
+
+        cstring_destroy(&uri);
+        cstring_destroy(&spec);
+    }
+
+    fprintf(
+        stderr
+    ,   "%.*s: clone is not implemented yet\n"
+    ,   SIS_DOTSTAR(args->programName)
+    );
+
+    return EXIT_FAILURE;
+}
+
+
+/* /////////////////////////////////////////////////////////////////////////
+ * main
+ */
+
+static
+int
+main_clasp(clasp_arguments_t const* args)
 {
     const clasp_argument_t* firstUnusedFlagOrOption;
     int                     flags = 0;
@@ -113,11 +172,11 @@ run(
 
     /* handle standard flags first */
 
-    if (clasp_flagIsSpecified(args, "--help")) {
-
+    if (clasp_flagIsSpecified(args, "--help"))
+    {
         stcc_show_help(
             args
-        ,   aliases
+        ,   Aliases
         ,   stdout
         ,   TOOLNAME
         ,   SUMMARY
@@ -130,8 +189,8 @@ run(
         return EXIT_SUCCESS;
     }
 
-    if (clasp_flagIsSpecified(args, "--version")) {
-
+    if (clasp_flagIsSpecified(args, "--version"))
+    {
         stcc_show_version(
             stdout
         ,   TOOLNAME
@@ -142,17 +201,45 @@ run(
     }
 
 
-    /* handle application-specific flags/options/values */
+    /* handle application-specific flags/options */
 
-    /* ** TODO: handle the repository ** */
+    /*
+     ** TODO: handle the repository **
+     */
+
+
+    /* handle values */
+
+    switch (args->numValues)
+    {
+    case 0:
+
+        fprintf(
+            stderr
+        ,   "%.*s: missing repository; use --help for usage\n"
+        ,   SIS_DOTSTAR(args->programName)
+        );
+        return EXIT_FAILURE;
+    case 1:
+
+        break;
+    default:
+
+        fprintf(
+            stderr
+        ,   "%.*s: unexpected extra argument: '%.*s'\n"
+        ,   SIS_DOTSTAR(args->programName)
+        ,   SIS_DOTSTAR(args->values[1].value)
+        );
+    }
 
 
     /* check for unrecognised flags/options */
 
-    clasp_checkAllFlags(args, aliases, &flags);
+    clasp_checkAllFlags(args, Aliases, &flags);
 
-    if (0 != clasp_reportUnusedFlagsAndOptions(args, &firstUnusedFlagOrOption, 0)) {
-
+    if (0 != clasp_reportUnusedFlagsAndOptions(args, &firstUnusedFlagOrOption, 0))
+    {
         fprintf(
             stderr
         ,   "%.*s: unrecognised flag/option: '%.*s'\n"
@@ -163,61 +250,24 @@ run(
         return EXIT_FAILURE;
     }
 
-    fprintf(
-        stderr
-    ,   "%.*s: clone is not implemented yet; use --help for usage\n"
-    ,   SIS_DOTSTAR(args->programName)
-    );
 
-
-    (void)dopple_version();
-
-    return EXIT_FAILURE;
+    return run(args);
 }
-
-
-/* /////////////////////////////////////////////////////////////////////////
- * main
- */
 
 static
 int
-main0(int argc, char* argv[])
+main_pantheios(int argc, char* argv[])
 {
-    unsigned                            flags   = 0;
-    const clasp_alias_t*                aliases = Aliases;
-    const clasp_diagnostic_context_t*   ctxt    = NULL;
-    const clasp_arguments_t*            args    = NULL;
-    int                                 xc;
+    int const clflags   =   0
+                        |   CLASP_F_TREAT_SINGLEHYPHEN_AS_VALUE
+                        ;
 
-    {
-        int const r = clasp_parseArguments(
-            flags
-        ,   argc
-        ,   argv
-        ,   aliases
-        ,   ctxt
-        ,   &args
-        );
-
-        if (0 != r) {
-
-            fprintf(stderr, "%s: failed to initialise the command-line parsing libraries: %s\n", TOOLNAME, strerror(r));
-
-            return EXIT_FAILURE;
-        }
-    }
-
-    xc = run(args, aliases);
-
-    clasp_releaseArguments(args);
-
-    return xc;
+    return clasp_main_invoke(argc, argv, main_clasp, TOOLNAME, Aliases, clflags, NULL);
 }
 
 int main(int argc, char* argv[])
 {
-    return pantheios_extras_main_invoke(argc, argv, main0, TOOLNAME, NULL);
+    return pantheios_extras_main_invoke(argc, argv, main_pantheios, TOOLNAME, NULL);
 }
 
 

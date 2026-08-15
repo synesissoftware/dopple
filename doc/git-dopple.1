@@ -1,13 +1,13 @@
 .\" Copyright (c) 2026, Matthew Wilson and Synesis Information Systems
 .\"
-.\" Skeleton man page for git-dopple (0.0.2).
-.TH GIT-DOPPLE 1 "August 2026" "dopple 0.0.2" "User Commands"
+.\" Skeleton man page for git-dopple (0.0.3).
+.TH GIT-DOPPLE 1 "August 2026" "dopple 0.0.3" "User Commands"
 .SH NAME
 git-dopple \- a more capable git clone
 .SH SYNOPSIS
 .B git-dopple
 [\fIOPTIONS\fR]
-[\fIrepository\fR]
+.I repository
 .SH DESCRIPTION
 .B git-dopple
 is a Git extension that clones more capably than stock
@@ -17,8 +17,18 @@ is a Git extension that clones more capably than stock
 when installed on
 .BR PATH ).
 .PP
-This man page is a skeleton; full flag descriptions and behaviour notes will
-be completed as the tool is implemented.
+If
+.I repository
+looks like a host and path without a scheme (for example
+.BR github.com/synesissoftware/xqsr3 ),
+.B git-dopple
+prefixes
+.B https:// .
+Forms that already have a scheme, scp-like SSH URIs, and local paths are
+left unchanged.
+.PP
+Clone is not implemented in this release; the inferred clone URI is printed
+to standard output.
 .SH OPTIONS
 .TP
 .BR \-\-help

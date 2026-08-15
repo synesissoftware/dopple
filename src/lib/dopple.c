@@ -4,7 +4,7 @@
  * Purpose: Implementation of the dopple core API.
  *
  * Created: 15th August 2026
- * Updated: 15th August 2026
+ * Updated: 16th August 2026
  *
  * Home:    https://github.com/synesissoftware/dopple
  *

@@ -4,7 +4,7 @@
  * Purpose: Primary header for the dopple library API.
  *
  * Created: 15th August 2026
- * Updated: 15th August 2026
+ * Updated: 16th August 2026
  *
  * Home:    https://github.com/synesissoftware/dopple
  *
@@ -50,8 +50,8 @@
 #ifndef DOPPLE_DOCUMENTATION_SKIP_SECTION
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MAJOR       0
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MINOR       0
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    3
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        3
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    4
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        4
 #endif /* !DOPPLE_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -92,7 +92,7 @@
 
 #define DOPPLE_VER_MAJOR        0
 #define DOPPLE_VER_MINOR        0
-#define DOPPLE_VER_PATCH        2
+#define DOPPLE_VER_PATCH        3
 #define DOPPLE_VER_ALPHABETA    0x41
 
 #define DOPPLE_VER \
@@ -111,6 +111,8 @@
  * includes
  */
 
+#include <cstring/cstring.h>
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * language
@@ -122,6 +124,23 @@ extern "C" {
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * types
+ */
+
+/** Result codes for dopple operations.
+ */
+enum dopple_rc
+{
+    DOPPLE_RC_SUCCESS           =   0   /*!< Operation completed successfully */
+,   DOPPLE_RC_INVALID_ARGUMENT          /*!< A required argument was NULL or empty */
+,   DOPPLE_RC_OUT_OF_MEMORY             /*!< Insufficient memory to complete the operation */
+};
+#ifndef DOPPLE_DOCUMENTATION_SKIP_SECTION
+typedef enum dopple_rc                                      dopple_rc_t;
+#endif /* !DOPPLE_DOCUMENTATION_SKIP_SECTION */
+
+
+/* /////////////////////////////////////////////////////////////////////////
  * API
  */
 
@@ -129,6 +148,28 @@ extern "C" {
  */
 unsigned
 dopple_version(void);
+
+/** Infer a clone URI from a succinct repository specification.
+ *
+ * If @a spec already has a URI scheme (`://`), an scp-like SSH form
+ * (`[user@]host:path`), or is a local path, @a dest is set to @a spec
+ * unchanged. Otherwise, if @a spec looks like `host/path` (the first
+ * segment contains a `.`, or is `localhost`), prefix `https://`.
+ *
+ * @param spec Repository specification. Must not be NULL or empty;
+ * @param dest Destination string. Must not be NULL; must be initialised
+ *   (e.g. from @c cstring_t_DEFAULT). On success, previous contents are
+ *   replaced;
+ *
+ * @retval DOPPLE_RC_SUCCESS @a dest holds the inferred (or unchanged) URI;
+ * @retval DOPPLE_RC_INVALID_ARGUMENT @a spec or @a dest is invalid;
+ * @retval DOPPLE_RC_OUT_OF_MEMORY allocation failed;
+ */
+dopple_rc_t
+dopple_infer_clone_uri(
+    const char* spec
+,   cstring_t*  dest
+);
 
 
 /* /////////////////////////////////////////////////////////////////////////

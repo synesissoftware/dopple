@@ -1,6 +1,12 @@
 # dopple - Changes <!-- omit in toc -->
 
 
+## 0.0.3 - 16th August 2026
+
+* Added `dopple_infer_clone_uri()`: prefix `https://` on succinct `host/path` forms (e.g. `github.com/synesissoftware/xqsr3`); leave schemes, scp-like SSH, and local paths unchanged;
+* **git-dopple** requires a repository argument, prints the inferred clone URI, and still reports that clone is not implemented;
+
+
 ## 0.0.2 - 15th August 2026
 
 * Located and linked remaining library dependencies (**2be**, **b64**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **Pantheios.Extras.Main**, **recls**, **shwild**, **tomlc17**, **UNIXem** when `USE_UNIXEM` on Windows);

@@ -10,7 +10,7 @@
 
 ## Requisites
 
-At **0.0.2** building **dopple** / **git-dopple** requires the packages
+At **0.0.3** building **dopple** / **git-dopple** requires the packages
 listed in [REQUISITES.md](./REQUISITES.md), including **STLSoft**, **CLASP**,
 **Diagnosticism**, **sistools-common-c**, **Pantheios**,
 **Pantheios.Extras.Main**, **libgit2**, **tomlc17**, and the remaining Synesis
@@ -83,6 +83,7 @@ The primary choice for installation is by use of **CMake**.
     $ cd ~/open-source/dopple
     $ ./_build/git-dopple --help
     $ ./_build/git-dopple --version
+    $ ./_build/git-dopple github.com/synesissoftware/xqsr3
     ```
 
 5. If, in Step 2, you did not skip preparation for building tests (via flag

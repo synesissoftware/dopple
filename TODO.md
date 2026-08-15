@@ -19,14 +19,14 @@
 * [x] ~~~Locate **STLSoft** in **CMakeLists.txt** before other Synesis packages~~~ - ✅;
 * [x] ~~~Wire remaining library dependencies (**2be**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **Pantheios.Extras.Main**, **recls**, **shwild**, **tomlc17**, **UNIXem** as needed)~~~ - ✅;
 * [x] ~~~Initialise **Pantheios** from **main()** via **Pantheios.Extras.Main** (`pantheios_extras_main_invoke`)~~~ - ✅;
+* [x] ~~~URI scheme inference (succinct host/path arguments)~~~ - ✅;
 * [ ] Drop explicit **b64** `find_package` / locate once **pantheios** exports `find_dependency(b64)` (organisational package-interop initiative);
-* [ ] URI scheme inference (succinct host/path arguments);
 * [ ] Remote-name inference from repository owner;
 * [ ] Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**);
 * [ ] Command-line options that override owner-translations;
 * [ ] Clone via **libgit2**;
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);
-* [ ] Coloured, highly discoverable CLI output;
+* [ ] Coloured, highly discoverable CLI output via **woad** (not ready yet; will be by the time this cut lands);
 * [ ] Flesh out **man page**, **--help** body, and similar user material (FAQ / usage notes) as flags land;
 * [ ] Use **Pantheios** for diagnostic logging beyond process identity / init;
 * [ ] Adopt **libCLImate** after the first **CLASP**-based CLI cut;

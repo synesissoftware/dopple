@@ -36,11 +36,13 @@ capably than stock `git clone`. Planned behaviours include:
   from **~/.sis_dopple** and command-line overrides;
 * searching for known clones and adding them as secondary remotes (optionally
   with `no_push`);
+* coloured, highly discoverable output via **woad** (not ready yet; will be
+  by the time that cut lands);
 
-This **0.0.2** cut ships the **dopple** static library (`dopple_version()`)
-and **git-dopple** with **CLASP** `--help` / `--version`, and wires remaining
-library dependencies. **Pantheios** is initialised from **main()** via
-**Pantheios.Extras.Main**. Clone behaviour lands in a later cut.
+This **0.0.3** cut ships **URI scheme inference**: a succinct host/path such as
+`github.com/synesissoftware/xqsr3` is expanded to
+`https://github.com/synesissoftware/xqsr3`. **git-dopple** prints the
+inferred clone URI; clone behaviour lands in a later cut.
 
 
 ## Documentation
@@ -60,8 +62,7 @@ Detailed instructions — via **CMake** — are provided in the accompanying
 ## Components
 
 The project currently creates one static library, **dopple**, the
-**git-dopple** program, plus a skeleton unit-test program when testing is
-enabled.
+**git-dopple** program, plus unit-test programs when testing is enabled.
 
 
 ## Project Information
@@ -80,7 +81,7 @@ Defect reports, feature requests, and pull requests are welcome on [the
 
 ### Dependencies
 
-At **0.0.2** **dopple** / **git-dopple** depend on:
+At **0.0.3** **dopple** / **git-dopple** depend on:
 
 * [**2be**](https://github.com/synesissoftware/2be);
 * [**b64**](https://github.com/synesissoftware/b64) — temporary explicit locate
@@ -105,6 +106,9 @@ At **0.0.2** **dopple** / **git-dopple** depend on:
 
 * [**libCLImate**](https://github.com/synesissoftware/libCLImate) — deferred;
   first CLI cuts will use **CLASP** directly;
+* [**woad**](https://github.com/synesissoftware/woad) — deferred; will provide
+  coloured, discoverable CLI output. It is not yet ready, but will be by the
+  time that cut lands;
 
 
 #### Tests-only Dependencies

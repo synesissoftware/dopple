@@ -4,7 +4,7 @@
 ## Table of Contents <!-- omit in toc -->
 
 - [Introduction](#introduction)
-- [Required at 0.0.2](#required-at-002)
+- [Required at 0.0.3](#required-at-003)
   - [Installation by CMake](#installation-by-cmake)
     - [STLSoft](#stlsoft)
     - [2be](#2be)
@@ -24,6 +24,8 @@
     - [libgit2](#libgit2)
     - [tomlc17](#tomlc17)
 - [Deferred](#deferred)
+  - [libCLImate](#libclimate)
+  - [woad](#woad)
 - [Further help](#further-help)
 
 
@@ -32,7 +34,7 @@
 **dopple** is a C library and the **git-dopple** program, implemented under
 [**src/**](./src/) and [**include/dopple/**](./include/dopple/).
 
-At **0.0.2** **CMakeLists.txt** locates the packages below. **STLSoft** is
+At **0.0.3** **CMakeLists.txt** locates the packages below. **STLSoft** is
 located first so **STLSOFT** / **$ENV{STLSOFT}** wins over
 `find_dependency(STLSoft)` from other packages. **b64** is located
 immediately before **Pantheios** because the installed **pantheios** config
@@ -49,7 +51,7 @@ is required (header-only CMake package). **libgit2** is discovered via
 pkg-config. **tomlc17** is discovered as header + library.
 
 
-## Required at 0.0.2
+## Required at 0.0.3
 
 
 ### Installation by CMake
@@ -336,7 +338,17 @@ $ sudo make install prefix=/usr/local
 
 ## Deferred
 
+
+### libCLImate
+
 **libCLImate** is deferred: first CLI cuts will use **CLASP** directly.
+
+
+### woad
+
+**woad** will provide coloured, highly discoverable CLI output. It is a
+forthcoming Synesis library and is **not yet ready**; it will be by the time
+the colour cut lands. Do not obtain or locate it until then.
 
 
 ## Further help

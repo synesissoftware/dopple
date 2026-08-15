@@ -156,6 +156,7 @@ option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour" OFF)
 #
 # deferred:
 # - libCLImate;
+# - woad (colour; not ready yet — will be by the time that cut lands);
 
 
 # ############################
@@ -414,6 +415,7 @@ endif(UNIX)
 
 add_library(dopple STATIC
 	src/lib/dopple.c
+	src/lib/uri.c
 )
 
 add_library(dopple::dopple ALIAS dopple)
@@ -493,6 +495,24 @@ if(BUILD_TESTING)
 	)
 
 	add_test(NAME dopple_test COMMAND dopple_test)
+
+	add_executable(dopple_test.unit.uri.infer
+		test/unit/test.unit.uri.infer/entry.c
+	)
+
+	target_compile_options(dopple_test.unit.uri.infer
+		PRIVATE
+			${DOPPLE_COMMON_COMPILE_OPTIONS_}
+	)
+
+	target_link_libraries(dopple_test.unit.uri.infer
+		PRIVATE
+			dopple
+			xTests::core
+			$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+	)
+
+	add_test(NAME dopple_test.unit.uri.infer COMMAND dopple_test.unit.uri.infer)
 else(BUILD_TESTING)
 
 	message("-- disabled building of tests - define BUILD_TESTING to enable")
