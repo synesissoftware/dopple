@@ -39,9 +39,9 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file test/unit/test.unit.skeleton/entry.c
+/** @file test/unit/test.unit.skeleton/entry.c
  *
- * \brief [C] Skeleton unit test for dopple.
+ * @brief [C] Skeleton unit test for dopple.
  */
 
 

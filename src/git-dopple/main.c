@@ -4,7 +4,7 @@
  * Purpose: Entry point for the git-dopple program (Pantheios.Extras.Main).
  *
  * Created: 15th August 2026
- * Updated: 15th August 2026
+ * Updated: 16th August 2026
  *
  * Home:    https://github.com/synesissoftware/dopple
  *
@@ -39,9 +39,9 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file src/git-dopple/main.c
+/** @file src/git-dopple/main.c
  *
- * \brief [C] Entry point for the git-dopple program (Pantheios.Extras.Main).
+ * @brief [C] Entry point for the git-dopple program (Pantheios.Extras.Main).
  */
 
 

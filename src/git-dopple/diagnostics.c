@@ -39,9 +39,9 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file src/git-dopple/diagnostics.c
+/** @file src/git-dopple/diagnostics.c
  *
- * \brief [C] Pantheios process identity for git-dopple.
+ * @brief [C] Pantheios process identity for git-dopple.
  */
 
 

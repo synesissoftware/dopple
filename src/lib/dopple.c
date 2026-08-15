@@ -39,9 +39,9 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file src/lib/dopple.c
+/** @file src/lib/dopple.c
  *
- * \brief [C] Implementation of the dopple core API.
+ * @brief [C] Implementation of the dopple core API.
  */
 
 

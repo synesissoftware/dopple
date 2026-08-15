@@ -39,9 +39,9 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file dopple/dopple.h
+/** @file dopple/dopple.h
  *
- * \brief [C, C++] Primary header for the dopple library API.
+ * @brief [C, C++] Primary header for the dopple library API.
  */
 
 #ifndef DOPPLE_INCL_DOPPLE_H_DOPPLE
@@ -60,33 +60,33 @@
  */
 
 /**
- * \def DOPPLE_VER_MAJOR
+ * @def DOPPLE_VER_MAJOR
  *
  * The major version number of dopple
  *
- * \def DOPPLE_VER_MINOR
+ * @def DOPPLE_VER_MINOR
  *
  * The minor version number of dopple
  *
- * \def DOPPLE_VER_PATCH
+ * @def DOPPLE_VER_PATCH
  *
  * The patch version number of dopple
  *
- * \def DOPPLE_VER_ALPHABETA
+ * @def DOPPLE_VER_ALPHABETA
  *
  * The alphabeta / prerelease discriminator of dopple
  *
- * \def DOPPLE_VER
+ * @def DOPPLE_VER
  *
  * The composite version of dopple
  *
- * \def SISTOOL_DOPPLE_VER
+ * @def SISTOOL_DOPPLE_VER
  *
- * Alias of \c DOPPLE_VER
+ * Alias of @c DOPPLE_VER
  *
- * \def DOPPLE_VER_REVISION
+ * @def DOPPLE_VER_REVISION
  *
- * Alias of \c DOPPLE_VER_PATCH (for CMake scrapers and older
+ * Alias of @c DOPPLE_VER_PATCH (for CMake scrapers and older
  * consumers)
  */
 
@@ -125,7 +125,7 @@ extern "C" {
  * API
  */
 
-/** Returns the composite dopple version (see \c DOPPLE_VER).
+/** Returns the composite dopple version (see @c DOPPLE_VER).
  */
 unsigned
 dopple_version(void);
