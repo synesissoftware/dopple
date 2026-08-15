@@ -17,7 +17,9 @@
 * [x] ~~~**git-dopple** CLI: **CLASP** `--help` / `--version` with **Diagnosticism** version string (via **sistools-common-c**)~~~ - ✅;
 * [x] ~~~Skeleton man page **doc/git-dopple.1**~~~ - ✅;
 * [x] ~~~Locate **STLSoft** in **CMakeLists.txt** before other Synesis packages~~~ - ✅;
-* [ ] Wire remaining library dependencies (**2be**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **recls**, **shwild**, **tomlc17**, **UNIXem** as needed; optional **Pantheios.Extras.Main**);
+* [x] ~~~Wire remaining library dependencies (**2be**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **Pantheios.Extras.Main**, **recls**, **shwild**, **tomlc17**, **UNIXem** as needed)~~~ - ✅;
+* [x] ~~~Initialise **Pantheios** from **main()** via **Pantheios.Extras.Main** (`pantheios_extras_main_invoke`)~~~ - ✅;
+* [ ] Drop explicit **b64** `find_package` / locate once **pantheios** exports `find_dependency(b64)` (organisational package-interop initiative);
 * [ ] URI scheme inference (succinct host/path arguments);
 * [ ] Remote-name inference from repository owner;
 * [ ] Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**);
@@ -26,7 +28,7 @@
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);
 * [ ] Coloured, highly discoverable CLI output;
 * [ ] Flesh out **man page**, **--help** body, and similar user material (FAQ / usage notes) as flags land;
-* [ ] Wire **Pantheios** / **Pantheios.Extras.Main**;
+* [ ] Use **Pantheios** for diagnostic logging beyond process identity / init;
 * [ ] Adopt **libCLImate** after the first **CLASP**-based CLI cut;
 * [ ] Add **CI** workflows (`ci.yml` / `ci-cell.yml`) once the dependency install story is settled;
 * [ ] Verify install on Linux, macOS, and Windows;

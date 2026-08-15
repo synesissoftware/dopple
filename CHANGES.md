@@ -1,6 +1,13 @@
 # dopple - Changes <!-- omit in toc -->
 
 
+## 0.0.2 - 15th August 2026
+
+* Located and linked remaining library dependencies (**2be**, **b64**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **Pantheios.Extras.Main**, **recls**, **shwild**, **tomlc17**, **UNIXem** when `USE_UNIXEM` on Windows);
+* Initialise **Pantheios** from **main()** via **Pantheios.Extras.Main** (`pantheios_extras_main_invoke`);
+* Locate **b64** before **Pantheios** until **pantheios-config** exports `find_dependency(b64)`;
+
+
 ## 0.0.1 - 15th August 2026
 
 * Added **git-dopple** CLI with **CLASP** `--help` / `--version`; version line via **Diagnosticism** through **sistools-common-c** `stcc_show_help()` / `stcc_show_version()`;

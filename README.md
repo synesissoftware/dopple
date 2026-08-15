@@ -20,7 +20,6 @@ A more capable git clone, invoked as **git dopple**.
   - [Where to get help](#where-to-get-help)
   - [Contribution guidelines](#contribution-guidelines)
   - [Dependencies](#dependencies)
-    - [Required later](#required-later)
     - [Optional Dependencies](#optional-dependencies)
     - [Tests-only Dependencies](#tests-only-dependencies)
   - [License](#license)
@@ -38,9 +37,10 @@ capably than stock `git clone`. Planned behaviours include:
 * searching for known clones and adding them as secondary remotes (optionally
   with `no_push`);
 
-This **0.0.1** cut ships the **dopple** static library (`dopple_version()`)
-and **git-dopple** with **CLASP** `--help` / `--version`. Clone behaviour
-lands in a later cut.
+This **0.0.2** cut ships the **dopple** static library (`dopple_version()`)
+and **git-dopple** with **CLASP** `--help` / `--version`, and wires remaining
+library dependencies. **Pantheios** is initialised from **main()** via
+**Pantheios.Extras.Main**. Clone behaviour lands in a later cut.
 
 
 ## Documentation
@@ -80,35 +80,29 @@ Defect reports, feature requests, and pull requests are welcome on [the
 
 ### Dependencies
 
-At **0.0.1** the **dopple** library itself has no third-party link
-dependencies. **git-dopple** depends on:
-
-* [**CLASP**](https://github.com/synesissoftware/CLASP);
-* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
-* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
-* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
-
-
-#### Required later
-
-Later cuts will additionally depend on:
+At **0.0.2** **dopple** / **git-dopple** depend on:
 
 * [**2be**](https://github.com/synesissoftware/2be);
+* [**b64**](https://github.com/synesissoftware/b64) — temporary explicit locate
+  until **pantheios-config** exports `find_dependency(b64)`;
+* [**CLASP**](https://github.com/synesissoftware/CLASP);
 * [**collect-c**](https://github.com/synesissoftware/collect-c);
 * [**cstring**](https://github.com/synesissoftware/cstring);
+* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
 * [**libgit2**](https://github.com/libgit2/libgit2);
 * [**Pantheios**](https://github.com/synesissoftware/Pantheios);
+* [**Pantheios.Extras.Main**](https://github.com/synesissoftware/Pantheios.Extras.Main);
 * [**recls**](https://github.com/synesissoftware/recls);
 * [**shwild**](https://github.com/synesissoftware/shwild);
+* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
+* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
 * [**tomlc17**](https://github.com/cktan/tomlc17);
 * [**UNIXem**](https://github.com/synesissoftware/UNIXem) — Windows without a
-  native Unix flavour;
+  native Unix flavour (`USE_UNIXEM`);
 
 
 #### Optional Dependencies
 
-* [**Pantheios.Extras.Main**](https://github.com/synesissoftware/Pantheios.Extras.Main)
-  — program lifecycle management (not required at 0.0.1);
 * [**libCLImate**](https://github.com/synesissoftware/libCLImate) — deferred;
   first CLI cuts will use **CLASP** directly;
 

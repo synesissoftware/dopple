@@ -1,7 +1,7 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    src/git-dopple/main.c
  *
- * Purpose: Entry point for the git-dopple program.
+ * Purpose: Entry point for the git-dopple program (Pantheios.Extras.Main).
  *
  * Created: 15th August 2026
  * Updated: 15th August 2026
@@ -41,7 +41,7 @@
 
 /** \file src/git-dopple/main.c
  *
- * \brief [C] Entry point for the git-dopple program.
+ * \brief [C] Entry point for the git-dopple program (Pantheios.Extras.Main).
  */
 
 
@@ -54,6 +54,9 @@
 #include <clasp/clasp.h>
 
 #include <sistools/common/usage.h>
+
+#include <pantheios/extras/main.h>
+#include <pantheios/pantheios.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -177,7 +180,9 @@ run(
  * main
  */
 
-int main(int argc, char* argv[])
+static
+int
+main0(int argc, char* argv[])
 {
     unsigned                            flags   = 0;
     const clasp_alias_t*                aliases = Aliases;
@@ -208,6 +213,11 @@ int main(int argc, char* argv[])
     clasp_releaseArguments(args);
 
     return xc;
+}
+
+int main(int argc, char* argv[])
+{
+    return pantheios_extras_main_invoke(argc, argv, main0, TOOLNAME, NULL);
 }
 
 

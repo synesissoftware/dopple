@@ -10,10 +10,11 @@
 
 ## Status
 
-**0.0.1** adds **git-dopple** with **CLASP** `--help` / `--version`. The
-version line is formatted by **Diagnosticism** (via **sistools-common-c**).
-**CMakeLists.txt** locates **STLSoft** before other Synesis packages. Clone
-behaviour is not implemented yet.
+**0.0.2** locates the remaining library dependencies and initialises
+**Pantheios** from **main()** via **Pantheios.Extras.Main**. **git-dopple**
+still presents **CLASP** `--help` / `--version`; clone behaviour is not
+implemented yet. **CMakeLists.txt** locates **STLSoft** before other Synesis
+packages, and **b64** immediately before **Pantheios**.
 
 
 ## Intended product
@@ -30,11 +31,8 @@ expanded as flags and behaviours land; **doc/git-dopple.1** is a skeleton
 from **0.0.1**. **.cursor/** and **scripts/** stay out of the published tree
 until after v0.1.
 
-Cut order from **0.0.1**:
+Cut order from **0.0.2**:
 
-* wire remaining library dependencies (**2be**, **collect-c**, **cstring**,
-  **libgit2**, **Pantheios**, **recls**, **shwild**, **tomlc17**, **UNIXem**
-  as needed);
 * URI scheme inference;
 * remote-name inference;
 * **~/.sis_dopple** owner-translations;
@@ -42,6 +40,8 @@ Cut order from **0.0.1**:
 * clone via **libgit2**;
 * known clones / secondary remotes (`no_push`);
 * coloured, discoverable output;
+* drop explicit **b64** locate once **pantheios-config** exports
+  `find_dependency(b64)`;
 * packaging (vcpkg, Homebrew, APT) after a stable CMake install story;
 
 

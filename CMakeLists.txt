@@ -122,7 +122,7 @@ include(BuildType)
 # options
 
 option(BUILD_TESTING "Build tests" ON)
-option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour (later cuts)" OFF)
+option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour" OFF)
 
 
 # ######################################
@@ -132,27 +132,27 @@ option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour (later cu
 # ######################################
 # dependencies
 #
-# required at 0.0.1:
+# required:
 # - STLSoft (located first so STLSOFT / $ENV{STLSOFT} wins over
 #   find_dependency(STLSoft) from other Synesis packages);
-# - CLASP;
-# - Diagnosticism;
-# - sistools-common-c;
-#
-# required at 0.0.1 when BUILD_TESTING:
-# - xTests;
-#
-# required in a subsequent cut (not located here yet):
 # - 2be;
+# - b64 (transitive of Pantheios until pantheios-config gains
+#   find_dependency(b64); drop the explicit find when that lands);
+# - CLASP;
 # - collect-c;
 # - cstring;
+# - Diagnosticism;
 # - libgit2;
 # - Pantheios;
-# - Pantheios.Extras.Main (optional);
+# - Pantheios.Extras.Main;
 # - recls;
 # - shwild;
+# - sistools-common-c;
 # - tomlc17;
-# - UNIXem (Windows without a native Unix flavour);
+# - UNIXem (Windows without a native Unix flavour; USE_UNIXEM);
+#
+# required when BUILD_TESTING:
+# - xTests;
 #
 # deferred:
 # - libCLImate;
@@ -200,6 +200,30 @@ endif()
 
 
 # ############################
+# 2be
+
+set(TWOBE_REQUIRED_VERSION_ 0.1)
+
+find_package(2be ${TWOBE_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package 2be found (version ${2be_VERSION}; ${TWOBE_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# b64
+#
+# Pantheios.core's exported interface links b64::core, but pantheios-config
+# does not find_dependency(b64). Find it here first. TODO: drop this once
+# the organisational package-interop fix lands (see TODO.md).
+
+set(b64_REQUIRED_VERSION_ 1.5)
+
+find_package(b64 ${b64_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package b64 found (version ${b64_VERSION}; ${b64_REQUIRED_VERSION_} requested)")
+
+
+# ############################
 # CLASP
 
 set(CLASP_REQUIRED_VERSION_ 0.15)
@@ -207,6 +231,26 @@ set(CLASP_REQUIRED_VERSION_ 0.15)
 find_package(CLASP ${CLASP_REQUIRED_VERSION_} REQUIRED)
 
 message("-- CMake package CLASP found (version ${CLASP_VERSION}; ${CLASP_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# collect-c
+
+set(COLLECT_C_REQUIRED_VERSION_ 0.1)
+
+find_package(collect-c ${COLLECT_C_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package collect-c found (version ${collect-c_VERSION}; ${COLLECT_C_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# cstring
+
+set(cstring_REQUIRED_VERSION_ 4.0)
+
+find_package(cstring ${cstring_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package cstring found (version ${cstring_VERSION}; ${cstring_REQUIRED_VERSION_} requested)")
 
 
 # ############################
@@ -220,6 +264,53 @@ message("-- CMake package Diagnosticism found (version ${DIAGNOSTICISM_VERSION};
 
 
 # ############################
+# libgit2
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBGIT2 REQUIRED IMPORTED_TARGET libgit2)
+
+message("-- pkg-config package libgit2 found (version ${LIBGIT2_VERSION})")
+
+
+# ############################
+# Pantheios
+
+set(PANTHEIOS_REQUIRED_VERSION_ 1.0)
+
+find_package(pantheios ${PANTHEIOS_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package pantheios found (version ${pantheios_VERSION}; ${PANTHEIOS_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# Pantheios.Extras.Main
+
+find_package(pantheios.extras.main REQUIRED)
+
+message("-- CMake package pantheios.extras.main found (version ${pantheios.extras.main_VERSION})")
+
+
+# ############################
+# recls
+
+set(recls_REQUIRED_VERSION_ 1.9)
+
+find_package(recls ${recls_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package recls found (version ${recls_VERSION}; ${recls_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# shwild
+
+set(shwild_REQUIRED_VERSION_ 0.12)
+
+find_package(shwild ${shwild_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package shwild found (version ${shwild_VERSION}; ${shwild_REQUIRED_VERSION_} requested)")
+
+
+# ############################
 # sistools-common-c
 
 set(sistools-common-c_REQUIRED_VERSION_ 0.1)
@@ -227,6 +318,41 @@ set(sistools-common-c_REQUIRED_VERSION_ 0.1)
 find_package(sistools-common-c ${sistools-common-c_REQUIRED_VERSION_} REQUIRED)
 
 message("-- CMake package sistools-common-c found (version ${sistools-common-c_VERSION}; ${sistools-common-c_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# tomlc17
+#
+# Installed as headers + static lib (pkg-config: libtomlc17); no CMake
+# package yet.
+
+find_path(TOMLC17_INCLUDE_DIR
+	NAMES tomlc17.h
+)
+find_library(TOMLC17_LIBRARY
+	NAMES tomlc17
+)
+
+if(NOT TOMLC17_INCLUDE_DIR OR NOT TOMLC17_LIBRARY)
+
+	message(FATAL_ERROR "tomlc17 not found (need tomlc17.h and libtomlc17). Install tomlc17 or set TOMLC17_INCLUDE_DIR / TOMLC17_LIBRARY.")
+else()
+
+	message("-- tomlc17 found (include '${TOMLC17_INCLUDE_DIR}'; library '${TOMLC17_LIBRARY}')")
+endif()
+
+
+# ############################
+# UNIXem
+
+if((USE_UNIXEM) AND (WIN32))
+
+	set(UNIXem_REQUIRED_VERSION_ 1.12.7)
+
+	find_package(UNIXem ${UNIXem_REQUIRED_VERSION_} REQUIRED)
+
+	message("-- CMake package UNIXem found (version ${UNIXem_VERSION}; ${UNIXem_REQUIRED_VERSION_} requested)")
+endif()
 
 
 # ############################
@@ -301,6 +427,7 @@ target_include_directories(dopple
 	PUBLIC
 		$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
 		$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+		${TOMLC17_INCLUDE_DIR}
 )
 
 target_compile_options(dopple
@@ -313,6 +440,19 @@ target_compile_options(dopple
 
 			/wd4996
 		>
+)
+
+target_link_libraries(dopple
+	PUBLIC
+		2be::core
+		collect-c::core
+		cstring::core
+		PkgConfig::LIBGIT2
+		recls::core
+		shwild::core
+		${TOMLC17_LIBRARY}
+		$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+		$<$<AND:$<BOOL:${WIN32}>,$<BOOL:${USE_UNIXEM}>>:UNIXem>
 )
 
 
@@ -380,6 +520,7 @@ set(DOPPLE_CLI_COMPILE_OPTIONS_
 # git-dopple
 
 add_executable(git-dopple
+	src/git-dopple/diagnostics.c
 	src/git-dopple/main.c
 )
 
@@ -394,7 +535,17 @@ target_link_libraries(git-dopple
 		sistools-common-c::core
 		CLASP::core
 		Diagnosticism::core
+		# GNU ld (and MinGW) is single-pass for static archives: list
+		# dependents before providers. Pantheios.core references
+		# pantheios_be_*; those symbols live in be.*/bec.*.
+		Pantheios.Extras.Main
+		Pantheios::Pantheios.core
+		Pantheios::Pantheios.be.AnsiConsole
+		Pantheios::Pantheios.bec.AnsiConsole
+		Pantheios::Pantheios.fe.simple
+		Pantheios::Pantheios.util
 		$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+		$<$<AND:$<BOOL:${WIN32}>,$<BOOL:${USE_UNIXEM}>>:UNIXem>
 )
 
 if(BUILD_TESTING)

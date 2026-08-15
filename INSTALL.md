@@ -10,13 +10,12 @@
 
 ## Requisites
 
-At **0.0.1** the **dopple** static library has no third-party link
-dependencies. Building **git-dopple** requires:
-
-* [**CLASP**](https://github.com/synesissoftware/CLASP);
-* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
-* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
-* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
+At **0.0.2** building **dopple** / **git-dopple** requires the packages
+listed in [REQUISITES.md](./REQUISITES.md), including **STLSoft**, **CLASP**,
+**Diagnosticism**, **sistools-common-c**, **Pantheios**,
+**Pantheios.Extras.Main**, **libgit2**, **tomlc17**, and the remaining Synesis
+libraries located by **CMakeLists.txt**. **b64** is located explicitly until
+**pantheios-config** exports `find_dependency(b64)`.
 
 When building tests (the default), you also need:
 
@@ -25,8 +24,7 @@ When building tests (the default), you also need:
 If you do not wish to build tests, pass `-T` to **prepare_cmake.sh** and you
 need not obtain **xTests**.
 
-Obtain / install steps for current and forthcoming dependencies are in
-[REQUISITES.md](./REQUISITES.md).
+Obtain / install steps are in [REQUISITES.md](./REQUISITES.md).
 
 
 ## Building
