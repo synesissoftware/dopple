@@ -1,0 +1,2 @@
+dopple is a more capable git clone, invoked as git dopple
+Copyright (c) 2026, Matthew Wilson and Synesis Information Systems
