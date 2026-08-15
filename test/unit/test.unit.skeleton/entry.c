@@ -61,7 +61,7 @@
  */
 
 static void TEST_dopple_version_MATCHES_DOPPLE_VER(void);
-static void TEST_dopple_version_IS_0_0_0(void);
+static void TEST_dopple_version_COMPONENTS_MATCH_MACROS(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -78,7 +78,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER("dopple.unit.skeleton", verbosity))
     {
         XTESTS_RUN_CASE(TEST_dopple_version_MATCHES_DOPPLE_VER);
-        XTESTS_RUN_CASE(TEST_dopple_version_IS_0_0_0);
+        XTESTS_RUN_CASE(TEST_dopple_version_COMPONENTS_MATCH_MACROS);
 
         XTESTS_PRINT_RESULTS();
         XTESTS_END_RUNNER_UPDATE_EXITCODE(&retCode);
@@ -97,16 +97,14 @@ static void TEST_dopple_version_MATCHES_DOPPLE_VER(void)
     TEST_INT_EQ((unsigned)DOPPLE_VER, dopple_version());
 }
 
-static void TEST_dopple_version_IS_0_0_0(void)
+static void TEST_dopple_version_COMPONENTS_MATCH_MACROS(void)
 {
     const unsigned ver = dopple_version();
 
-    TEST_INT_EQ(0u, (ver >> 24) & 0xFFu);
-    TEST_INT_EQ(0u, (ver >> 16) & 0xFFu);
-    TEST_INT_EQ(0u, (ver >>  8) & 0xFFu);
     TEST_INT_EQ((unsigned)DOPPLE_VER_MAJOR, (ver >> 24) & 0xFFu);
     TEST_INT_EQ((unsigned)DOPPLE_VER_MINOR, (ver >> 16) & 0xFFu);
     TEST_INT_EQ((unsigned)DOPPLE_VER_PATCH, (ver >>  8) & 0xFFu);
+    TEST_INT_EQ((unsigned)DOPPLE_VER_ALPHABETA, ver & 0xFFu);
 }
 
 

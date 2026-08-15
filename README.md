@@ -38,9 +38,9 @@ capably than stock `git clone`. Planned behaviours include:
 * searching for known clones and adding them as secondary remotes (optionally
   with `no_push`);
 
-This 0.0.0 cut ships only the **dopple** static library, whose public API is
-the version query `dopple_version()`. The **git-dopple** program lands in a
-later cut.
+This **0.0.1** cut ships the **dopple** static library (`dopple_version()`)
+and **git-dopple** with **CLASP** `--help` / `--version`. Clone behaviour
+lands in a later cut.
 
 
 ## Documentation
@@ -48,6 +48,7 @@ later cut.
 * Design notes: [docs/README.md](./docs/README.md)
 * Requisites: [REQUISITES.md](./REQUISITES.md)
 * Installation: [INSTALL.md](./INSTALL.md)
+* Manual: [doc/git-dopple.1](./doc/git-dopple.1)
 
 
 ## Installation
@@ -58,8 +59,9 @@ Detailed instructions — via **CMake** — are provided in the accompanying
 
 ## Components
 
-The project currently creates one static library, **dopple**, plus a skeleton
-unit-test program when testing is enabled.
+The project currently creates one static library, **dopple**, the
+**git-dopple** program, plus a skeleton unit-test program when testing is
+enabled.
 
 
 ## Project Information
@@ -78,8 +80,13 @@ Defect reports, feature requests, and pull requests are welcome on [the
 
 ### Dependencies
 
-At **0.0.0** the **dopple** library itself has no third-party link
-dependencies.
+At **0.0.1** the **dopple** library itself has no third-party link
+dependencies. **git-dopple** depends on:
+
+* [**CLASP**](https://github.com/synesissoftware/CLASP);
+* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
+* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
+* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
 
 
 #### Required later
@@ -87,16 +94,12 @@ dependencies.
 Later cuts will additionally depend on:
 
 * [**2be**](https://github.com/synesissoftware/2be);
-* [**CLASP**](https://github.com/synesissoftware/CLASP);
 * [**collect-c**](https://github.com/synesissoftware/collect-c);
 * [**cstring**](https://github.com/synesissoftware/cstring);
-* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
 * [**libgit2**](https://github.com/libgit2/libgit2);
 * [**Pantheios**](https://github.com/synesissoftware/Pantheios);
 * [**recls**](https://github.com/synesissoftware/recls);
 * [**shwild**](https://github.com/synesissoftware/shwild);
-* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
-* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
 * [**tomlc17**](https://github.com/cktan/tomlc17);
 * [**UNIXem**](https://github.com/synesissoftware/UNIXem) — Windows without a
   native Unix flavour;
@@ -105,7 +108,7 @@ Later cuts will additionally depend on:
 #### Optional Dependencies
 
 * [**Pantheios.Extras.Main**](https://github.com/synesissoftware/Pantheios.Extras.Main)
-  — program lifecycle management (not required at 0.0.0);
+  — program lifecycle management (not required at 0.0.1);
 * [**libCLImate**](https://github.com/synesissoftware/libCLImate) — deferred;
   first CLI cuts will use **CLASP** directly;
 
@@ -114,7 +117,6 @@ Later cuts will additionally depend on:
 
 For unit-testing, **dopple** depends additionally on:
 
-* [**STLSoft**](https://github.com/synesissoftware/STLSoft);
 * [**xTests**](https://github.com/synesissoftware/xTests);
 
 

@@ -14,14 +14,18 @@
 ## dopple 0.0.x TODOs
 
 * [x] ~~~Boilerplate and **dopple** library 0.0.0 (`dopple_version()`)~~~ - ✅;
+* [x] ~~~**git-dopple** CLI: **CLASP** `--help` / `--version` with **Diagnosticism** version string (via **sistools-common-c**)~~~ - ✅;
+* [x] ~~~Skeleton man page **doc/git-dopple.1**~~~ - ✅;
+* [x] ~~~Locate **STLSoft** in **CMakeLists.txt** before other Synesis packages~~~ - ✅;
+* [ ] Wire remaining library dependencies (**2be**, **collect-c**, **cstring**, **libgit2**, **Pantheios**, **recls**, **shwild**, **tomlc17**, **UNIXem** as needed; optional **Pantheios.Extras.Main**);
 * [ ] URI scheme inference (succinct host/path arguments);
 * [ ] Remote-name inference from repository owner;
 * [ ] Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**);
 * [ ] Command-line options that override owner-translations;
-* [ ] **git-dopple** CLI via **CLASP** (`--help` / `--version`);
 * [ ] Clone via **libgit2**;
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);
 * [ ] Coloured, highly discoverable CLI output;
+* [ ] Flesh out **man page**, **--help** body, and similar user material (FAQ / usage notes) as flags land;
 * [ ] Wire **Pantheios** / **Pantheios.Extras.Main**;
 * [ ] Adopt **libCLImate** after the first **CLASP**-based CLI cut;
 * [ ] Add **CI** workflows (`ci.yml` / `ci-cell.yml`) once the dependency install story is settled;
@@ -54,6 +58,7 @@
 
 ## Operator / rulesbase
 
+* [ ] Discuss committing **.cursor/** and **scripts/** (deferred until after v0.1);
 * [ ] Manually propagate local C/C++ block-header casing rule (**.cursor/rules/local-c-cpp-block-headers.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
 * [ ] Manually propagate local C/C++ type-bound declarator rule for `*` / `&` / `&&` (**.cursor/rules/local-c-cpp-local-declarators.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
 * [ ] Manually propagate local west-`const` pointer rule (**.cursor/rules/local-c-cpp-west-const.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
@@ -61,4 +66,3 @@
 
 
 <!-- ########################### end of file ########################### -->
-

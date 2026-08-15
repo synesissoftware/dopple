@@ -50,8 +50,8 @@
 #ifndef DOPPLE_DOCUMENTATION_SKIP_SECTION
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MAJOR       0
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MINOR       0
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    1
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        1
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    2
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        2
 #endif /* !DOPPLE_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -92,7 +92,7 @@
 
 #define DOPPLE_VER_MAJOR        0
 #define DOPPLE_VER_MINOR        0
-#define DOPPLE_VER_PATCH        0
+#define DOPPLE_VER_PATCH        1
 #define DOPPLE_VER_ALPHABETA    0x41
 
 #define DOPPLE_VER \
@@ -126,8 +126,6 @@ extern "C" {
  */
 
 /** Returns the composite dopple version (see \c DOPPLE_VER).
- *
- * \note Skeleton stub for 0.0.0 — behaviour is implemented in later cuts.
  */
 unsigned
 dopple_version(void);

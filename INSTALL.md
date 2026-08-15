@@ -10,14 +10,20 @@
 
 ## Requisites
 
-At **0.0.0** the **dopple** static library has no third-party link
-dependencies. When building tests (the default), you need:
+At **0.0.1** the **dopple** static library has no third-party link
+dependencies. Building **git-dopple** requires:
 
+* [**CLASP**](https://github.com/synesissoftware/CLASP);
+* [**Diagnosticism**](https://github.com/synesissoftware/Diagnosticism);
+* [**sistools-common-c**](https://github.com/sistools/sistools-common-c);
 * [**STLSoft**](https://github.com/synesissoftware/STLSoft);
+
+When building tests (the default), you also need:
+
 * [**xTests**](https://github.com/synesissoftware/xTests);
 
 If you do not wish to build tests, pass `-T` to **prepare_cmake.sh** and you
-need not obtain those packages.
+need not obtain **xTests**.
 
 Obtain / install steps for current and forthcoming dependencies are in
 [REQUISITES.md](./REQUISITES.md).
@@ -55,8 +61,7 @@ The primary choice for installation is by use of **CMake**.
     $ ./prepare_cmake.sh --c-standard 23
     ```
 
-   **NOTE**: if you intend only to build the library then you can eschew
-   building of tests (via flag `-T`) and use the command:
+   **NOTE**: if you do not wish to build tests, pass `-T`:
 
     ```bash
     $ cd ~/open-source/dopple
@@ -74,11 +79,12 @@ The primary choice for installation is by use of **CMake**.
    (**NOTE**: if you provide the flag `--run-make` (=== `-m`) in step 2 then
    you do not need this step.)
 
-4. As a check, confirm the static library is present, as in:
+4. As a check, run the built program, as in:
 
     ```bash
     $ cd ~/open-source/dopple
-    $ ls ./_build/libdopple.a
+    $ ./_build/git-dopple --help
+    $ ./_build/git-dopple --version
     ```
 
 5. If, in Step 2, you did not skip preparation for building tests (via flag
@@ -89,8 +95,8 @@ The primary choice for installation is by use of **CMake**.
     $ ./run_all_unit_tests.sh
     ```
 
-6. Finally, if you wish to do so, you can install the library and headers on
-   the host, via `cmake`, as in:
+6. Finally, if you wish to do so, you can install the library, **git-dopple**,
+   and man page on the host, via `cmake`, as in:
 
     ```bash
     $ cd ~/open-source/dopple

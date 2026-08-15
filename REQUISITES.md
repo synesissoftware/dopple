@@ -4,22 +4,22 @@
 ## Table of Contents <!-- omit in toc -->
 
 - [Introduction](#introduction)
-- [Required at 0.0.0](#required-at-000)
+- [Required at 0.0.1](#required-at-001)
   - [Installation by CMake](#installation-by-cmake)
     - [STLSoft](#stlsoft)
+    - [CLASP](#clasp)
+    - [Diagnosticism](#diagnosticism)
+    - [sistools-common-c](#sistools-common-c)
     - [xTests - required only for testing](#xtests---required-only-for-testing)
 - [Required in later cuts](#required-in-later-cuts)
   - [Installation by CMake](#installation-by-cmake-1)
     - [2be](#2be)
-    - [CLASP](#clasp)
     - [collect-c](#collect-c)
     - [cstring](#cstring)
-    - [Diagnosticism](#diagnosticism)
     - [Pantheios](#pantheios)
     - [Pantheios.Extras.Main - optional](#pantheiosextrasmain---optional)
     - [recls](#recls)
     - [shwild](#shwild)
-    - [sistools-common-c](#sistools-common-c)
     - [UNIXem](#unixem)
   - [Installation by other means](#installation-by-other-means)
     - [libgit2](#libgit2)
@@ -29,22 +29,25 @@
 
 ## Introduction
 
-**dopple** is a C library (and, in later cuts, the **git-dopple** program)
-implemented under [**src/**](./src/) and [**include/dopple/**](./include/dopple/).
+**dopple** is a C library and the **git-dopple** program, implemented under
+[**src/**](./src/) and [**include/dopple/**](./include/dopple/).
 
-At **0.0.0** the library has no third-party link dependencies. Tests (when
-`BUILD_TESTING` is ON, the default) require **STLSoft** and **xTests**.
+At **0.0.1** the library has no third-party link dependencies. **git-dopple**
+(`--help` / `--version`) requires **STLSoft**, **CLASP**, **Diagnosticism**,
+and **sistools-common-c**. Tests (when `BUILD_TESTING` is ON, the default)
+additionally require **xTests**. **CMakeLists.txt** locates **STLSoft** first
+so **STLSOFT** / **$ENV{STLSOFT}** wins over `find_dependency(STLSoft)` from
+other packages.
 
-Later cuts will additionally require the packages listed below. They are
-documented now so obtain / build / install can proceed in parallel with
-library work.
+The remaining packages below are documented so obtain / build / install can
+proceed in parallel; they will be located in a subsequent cut.
 
 Minimum versions requested by this project's **CMakeLists.txt** (as of
-writing, for packages that are actually located): **STLSoft** 1.11; **xTests**
-0.26.4.
+writing, for packages that are actually located): **STLSoft** 1.11; **CLASP**
+0.15; **Diagnosticism** 0.3; **sistools-common-c** 0.1; **xTests** 0.26.4.
 
 
-## Required at 0.0.0
+## Required at 0.0.1
 
 
 ### Installation by CMake
@@ -52,8 +55,9 @@ writing, for packages that are actually located): **STLSoft** 1.11; **xTests**
 
 #### STLSoft
 
-**STLSoft** is required at **0.0.0** only when building tests (headers used
-by **xTests**). Later cuts will require it for the tools as well.
+**STLSoft** is required at **0.0.1** for **git-dopple** (and for **xTests**
+headers when building tests). **CMakeLists.txt** locates it before other
+Synesis packages.
 
 **STLSoft** is obtained from **https://github.com/synesissoftware/STLSoft**,
 and it provides the means to install via **CMake**, as in the following:
@@ -71,6 +75,58 @@ Alternatively, pass the tree to **prepare_cmake.sh** with `--stlsoft-root-dir`
 or set the **STLSOFT** environment variable.
 
 
+#### CLASP
+
+**CLASP** is obtained from **https://github.com/synesissoftware/CLASP**, and
+it provides the means to install via **CMake**, as in the following:
+
+```bash
+$ mkdir -p ~/open-source
+$ cd ~/open-source
+$ git clone https://github.com/synesissoftware/CLASP
+$ cd ~/open-source/CLASP
+$ ./prepare_cmake.sh -m
+$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
+```
+
+
+#### Diagnosticism
+
+**Diagnosticism** is obtained from
+**https://github.com/synesissoftware/Diagnosticism**, and it provides the
+means to install via **CMake**, as in the following:
+
+```bash
+$ mkdir -p ~/open-source
+$ cd ~/open-source
+$ git clone https://github.com/synesissoftware/Diagnosticism
+$ cd ~/open-source/Diagnosticism
+$ ./prepare_cmake.sh -m
+$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
+```
+
+
+#### sistools-common-c
+
+**sistools-common-c** is obtained from
+**https://github.com/sistools/sistools-common-c**, and it provides the means
+to install via **CMake**, as in the following:
+
+```bash
+$ mkdir -p ~/open-source
+$ cd ~/open-source
+$ git clone https://github.com/sistools/sistools-common-c
+$ cd ~/open-source/sistools-common-c
+$ ./prepare_cmake.sh -E -T -m
+$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
+```
+
+> **NOTE**: **sistools-common-c** itself depends on **CLASP**,
+> **Diagnosticism**, and **STLSoft**; install those first. The **git-dopple**
+> version line is formatted by **Diagnosticism** through
+> `stcc_show_version()` / `stcc_show_help()`.
+
+
 #### xTests - required only for testing
 
 **xTests** is obtained from **https://github.com/synesissoftware/xTests**, and
@@ -86,13 +142,15 @@ $ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
 ```
 
 > **NOTE**: if you do not wish to build tests, then you need not
-> obtain/install **xTests** or **STLSoft** (use `./prepare_cmake.sh -T`).
+> obtain/install **xTests** (use `./prepare_cmake.sh -T`). **STLSoft** is still
+> required for **git-dopple**.
 
 
 ## Required in later cuts
 
 The packages in this section are **not** located by **CMakeLists.txt** at
-**0.0.0**. They will be required when URI/config/clone/CLI work lands.
+**0.0.1**. They will be required when remaining libraries are wired (the next
+cut), and when URI/config/clone work lands.
 
 
 ### Installation by CMake
@@ -108,21 +166,6 @@ $ mkdir -p ~/open-source
 $ cd ~/open-source
 $ git clone https://github.com/synesissoftware/2be
 $ cd ~/open-source/2be
-$ ./prepare_cmake.sh -m
-$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
-```
-
-
-#### CLASP
-
-**CLASP** is obtained from **https://github.com/synesissoftware/CLASP**, and
-it provides the means to install via **CMake**, as in the following:
-
-```bash
-$ mkdir -p ~/open-source
-$ cd ~/open-source
-$ git clone https://github.com/synesissoftware/CLASP
-$ cd ~/open-source/CLASP
 $ ./prepare_cmake.sh -m
 $ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
 ```
@@ -153,22 +196,6 @@ $ mkdir -p ~/open-source
 $ cd ~/open-source
 $ git clone https://github.com/synesissoftware/cstring
 $ cd ~/open-source/cstring
-$ ./prepare_cmake.sh -m
-$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
-```
-
-
-#### Diagnosticism
-
-**Diagnosticism** is obtained from
-**https://github.com/synesissoftware/Diagnosticism**, and it provides the
-means to install via **CMake**, as in the following:
-
-```bash
-$ mkdir -p ~/open-source
-$ cd ~/open-source
-$ git clone https://github.com/synesissoftware/Diagnosticism
-$ cd ~/open-source/Diagnosticism
 $ ./prepare_cmake.sh -m
 $ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
 ```
@@ -233,25 +260,6 @@ $ cd ~/open-source/shwild
 $ ./prepare_cmake.sh -m
 $ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
 ```
-
-
-#### sistools-common-c
-
-**sistools-common-c** is obtained from
-**https://github.com/sistools/sistools-common-c**, and it provides the means
-to install via **CMake**, as in the following:
-
-```bash
-$ mkdir -p ~/open-source
-$ cd ~/open-source
-$ git clone https://github.com/sistools/sistools-common-c
-$ cd ~/open-source/sistools-common-c
-$ ./prepare_cmake.sh -E -T -m
-$ sudo cmake --install ${SIS_CMAKE_BUILD_DIR:-./_build} --config Release
-```
-
-> **NOTE**: **sistools-common-c** itself depends on **CLASP**,
-> **Diagnosticism**, and **STLSoft**; install those first.
 
 
 #### UNIXem

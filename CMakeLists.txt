@@ -132,22 +132,25 @@ option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour (later cu
 # ######################################
 # dependencies
 #
-# required at 0.0.0 when BUILD_TESTING:
-# - STLSoft;
+# required at 0.0.1:
+# - STLSoft (located first so STLSOFT / $ENV{STLSOFT} wins over
+#   find_dependency(STLSoft) from other Synesis packages);
+# - CLASP;
+# - Diagnosticism;
+# - sistools-common-c;
+#
+# required at 0.0.1 when BUILD_TESTING:
 # - xTests;
 #
-# required in later cuts (not located here yet):
+# required in a subsequent cut (not located here yet):
 # - 2be;
-# - CLASP;
 # - collect-c;
 # - cstring;
-# - Diagnosticism;
 # - libgit2;
 # - Pantheios;
 # - Pantheios.Extras.Main (optional);
 # - recls;
 # - shwild;
-# - sistools-common-c;
 # - tomlc17;
 # - UNIXem (Windows without a native Unix flavour);
 #
@@ -157,33 +160,73 @@ option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour (later cu
 
 # ############################
 # STLSoft
+#
+# We provide flexibility here, as in:
+# 1. if a CMake variable STLSOFT is provided then it is used; otherwise
+# 2. if an environment variable STLSOFT is provided then it is used;
+#    otherwise
+# 3. if the package STLSoft (via find_package()) is found then it is used;
+#    otherwise
+# 4. we abort
+#
+# Locate STLSoft before other Synesis packages. Their exported configs
+# (e.g. sistools-common-c) call find_dependency(STLSoft); resolving it
+# here first keeps the operator-specified tree as the one used for
+# compilation.
 
-if(BUILD_TESTING)
+if(DEFINED STLSOFT)
 
-	if(DEFINED STLSOFT)
+	message("-- STLSOFT provided as CMake variable with value '${STLSOFT}'")
 
-		message("-- STLSOFT provided as CMake variable with value '${STLSOFT}'")
+	set(STLSOFT_INCLUDE_DIR ${STLSOFT}/include)
+elseif(DEFINED ENV{STLSOFT})
 
-		set(STLSOFT_INCLUDE_DIR ${STLSOFT}/include)
-	elseif(DEFINED ENV{STLSOFT})
+	message("-- STLSOFT provided as environment variable with value '$ENV{STLSOFT}'")
 
-		message("-- STLSOFT provided as environment variable with value '$ENV{STLSOFT}'")
+	set(STLSOFT_INCLUDE_DIR $ENV{STLSOFT}/include)
+else()
 
-		set(STLSOFT_INCLUDE_DIR $ENV{STLSOFT}/include)
-	else()
+	set(STLSoft_REQUIRED_VERSION_ 1.11)
 
-		set(STLSoft_REQUIRED_VERSION_ 1.11)
+	find_package(STLSoft ${STLSoft_REQUIRED_VERSION_} REQUIRED)
 
-		find_package(STLSoft ${STLSoft_REQUIRED_VERSION_} REQUIRED)
+	message("-- CMake package STLSoft found (version ${STLSoft_VERSION}; ${STLSoft_REQUIRED_VERSION_} requested)")
+endif()
 
-		message("-- CMake package STLSoft found (version ${STLSoft_VERSION}; ${STLSoft_REQUIRED_VERSION_} requested)")
-	endif()
+if(DEFINED STLSOFT_INCLUDE_DIR)
 
-	if(DEFINED STLSOFT_INCLUDE_DIR)
+	include_directories(${STLSOFT_INCLUDE_DIR})
+endif()
 
-		include_directories(${STLSOFT_INCLUDE_DIR})
-	endif()
-endif(BUILD_TESTING)
+
+# ############################
+# CLASP
+
+set(CLASP_REQUIRED_VERSION_ 0.15)
+
+find_package(CLASP ${CLASP_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package CLASP found (version ${CLASP_VERSION}; ${CLASP_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# Diagnosticism
+
+set(DIAGNOSTICISM_REQUIRED_VERSION_ 0.3)
+
+find_package(Diagnosticism ${DIAGNOSTICISM_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package Diagnosticism found (version ${DIAGNOSTICISM_VERSION}; ${DIAGNOSTICISM_REQUIRED_VERSION_} requested)")
+
+
+# ############################
+# sistools-common-c
+
+set(sistools-common-c_REQUIRED_VERSION_ 0.1)
+
+find_package(sistools-common-c ${sistools-common-c_REQUIRED_VERSION_} REQUIRED)
+
+message("-- CMake package sistools-common-c found (version ${sistools-common-c_VERSION}; ${sistools-common-c_REQUIRED_VERSION_} requested)")
 
 
 # ############################
@@ -317,15 +360,69 @@ endif(BUILD_TESTING)
 
 
 # ##########################################################
+# tools
+
+set(DOPPLE_CLI_COMPILE_OPTIONS_
+	$<$<OR:$<C_COMPILER_ID:Clang>,$<C_COMPILER_ID:AppleClang>,$<C_COMPILER_ID:GNU>>:
+		-Werror -Wall -Wextra -pedantic
+
+		-Wno-unused-parameter
+	>
+	$<$<C_COMPILER_ID:MSVC>:
+		/WX /W4
+
+		/wd4996
+	>
+)
+
+
+# ############################
+# git-dopple
+
+add_executable(git-dopple
+	src/git-dopple/main.c
+)
+
+target_compile_options(git-dopple
+	PRIVATE
+		${DOPPLE_CLI_COMPILE_OPTIONS_}
+)
+
+target_link_libraries(git-dopple
+	PRIVATE
+		dopple
+		sistools-common-c::core
+		CLASP::core
+		Diagnosticism::core
+		$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+)
+
+if(BUILD_TESTING)
+
+	add_test(NAME git-dopple-help COMMAND git-dopple --help)
+	add_test(NAME git-dopple-version COMMAND git-dopple --version)
+endif(BUILD_TESTING)
+
+
+# ##########################################################
 # install
 
 install(TARGETS dopple
 	ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
+install(TARGETS git-dopple
+	RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
 install(DIRECTORY ${CMAKE_SOURCE_DIR}/include/dopple
 	DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 	FILES_MATCHING PATTERN "*.h"
+)
+
+install(FILES
+	doc/git-dopple.1
+	DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
 )
 
 
