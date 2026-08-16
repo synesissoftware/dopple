@@ -67,6 +67,7 @@
  * helpers
  */
 
+/** Release @a cfg->error strings and zero line/offset. */
 static
 void
 clear_config_error_(
@@ -79,6 +80,7 @@ clear_config_error_(
     cfg->error.offset =   0;
 }
 
+/** Destroy every owner-translation pair and free the array. */
 static
 void
 reset_translations_(
@@ -99,6 +101,7 @@ reset_translations_(
     cfg->n_translations =   0;
 }
 
+/** Empty translations and the last config error. */
 static
 void
 reset_config_(
@@ -109,6 +112,11 @@ reset_config_(
     clear_config_error_(cfg);
 }
 
+/** Record a configuration failure and return @c DOPPLE_RC_CONFIG_ERROR.
+ *
+ * @a line and @a offset are stored as given (0 means unknown). Empty
+ * @a source or @a detail is left as an empty string.
+ */
 static
 dopple_rc_t
 set_config_error_(
@@ -149,6 +157,12 @@ set_config_error_(
     return DOPPLE_RC_CONFIG_ERROR;
 }
 
+/** Map a **tomlc17** `errmsg` into @c cfg->error.
+ *
+ * Recognised location prefixes are `(line N)`, `near line N`, and
+ * `on line N`. Column offset is always 0: **tomlc17** syntax errors
+ * typically report a line without a useful column.
+ */
 static
 dopple_rc_t
 set_config_error_from_toml_(
@@ -208,6 +222,13 @@ set_config_error_from_toml_(
     return set_config_error_(cfg, source, line, 0, detail);
 }
 
+/** Copy `[owner-translations]` string pairs out of a parsed table.
+ *
+ * Values must be non-empty strings. On a validation or allocation
+ * failure the caller resets any pairs already stored. Pairs are
+ * zeroed with `memset` before `cstring_createLen` (do not assign
+ * @c cstring_t_DEFAULT into a field).
+ */
 static
 dopple_rc_t
 ingest_owner_translations_(
@@ -286,6 +307,11 @@ ingest_owner_translations_(
     return DOPPLE_RC_SUCCESS;
 }
 
+/** Ingest owner-translations from a **tomlc17** parse result.
+ *
+ * A missing `owner-translations` key is success with an empty table.
+ * Other top-level keys are ignored. @a result is always freed.
+ */
 static
 dopple_rc_t
 load_from_parsed_(
@@ -346,6 +372,8 @@ load_from_parsed_(
  * API
  */
 
+/** Write `$HOME/.sis_dopple` (`USERPROFILE` on Windows if `HOME` is unset).
+ */
 dopple_rc_t
 dopple_config_default_path(
     cstring_t* dest
@@ -394,6 +422,7 @@ dopple_config_default_path(
     }
 }
 
+/** Release heap storage owned by @a cfg and reset it to empty. */
 void
 dopple_config_destroy(
     dopple_config_t* cfg
@@ -407,6 +436,7 @@ dopple_config_destroy(
     reset_config_(cfg);
 }
 
+/** Initialise @a cfg to empty (no translations, no error). */
 void
 dopple_config_init(
     dopple_config_t* cfg
@@ -418,6 +448,7 @@ dopple_config_init(
     }
 }
 
+/** Load `$HOME/.sis_dopple`; missing home or file yields an empty table. */
 dopple_rc_t
 dopple_config_load_default(
     dopple_config_t* cfg
@@ -455,6 +486,7 @@ dopple_config_load_default(
     return rc;
 }
 
+/** Parse owner-translations from @a path; `ENOENT` is an empty table. */
 dopple_rc_t
 dopple_config_load_from_file(
     dopple_config_t*    cfg
@@ -490,6 +522,7 @@ dopple_config_load_from_file(
     return load_from_parsed_(cfg, result, path);
 }
 
+/** Parse owner-translations from an in-memory TOML document. */
 dopple_rc_t
 dopple_config_load_from_string(
     dopple_config_t*    cfg
@@ -518,6 +551,7 @@ dopple_config_load_from_string(
     return load_from_parsed_(cfg, result, NULL);
 }
 
+/** Store @a from → @a to; a later @a from replaces the existing remote. */
 dopple_rc_t
 dopple_config_add_translation(
     dopple_config_t*    cfg
@@ -581,6 +615,7 @@ dopple_config_add_translation(
     return DOPPLE_RC_SUCCESS;
 }
 
+/** Split @a spec on the first `=`; empty owner or remote is invalid. */
 dopple_rc_t
 dopple_config_add_translation_spec(
     dopple_config_t*    cfg
@@ -620,6 +655,7 @@ dopple_config_add_translation_spec(
     }
 }
 
+/** Exact, case-sensitive match of @a owner against loaded `from` keys. */
 dopple_rc_t
 dopple_translate_owner(
     const dopple_config_t*  cfg

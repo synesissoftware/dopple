@@ -15,9 +15,8 @@ the remote name from the repository owner (e.g. `synesissoftware` → `ss`
 when configured), then applies repeatable `--translate` / `-t` `owner=remote`
 overrides so the command line wins. A missing config file is ignored; parse
 and validation failures report file, line, and column offset. Clone is not
-implemented; **git-dopple** prints the inferred URI and remote name. The
-implementation was reviewed before clone; comments for non-trivial
-functions are next.
+implemented; **git-dopple** prints the inferred URI and remote name.
+Non-trivial implementation functions are commented. Clone is next.
 
 
 ## Intended product
@@ -42,13 +41,14 @@ validation failures report file, line, and column offset.
 
 Cut order from **0.0.6**:
 
-* ~~~thorough review of the implementation code (library API, **git-dopple**,
-  error paths, ownership, tests, and style) before clone~~~;
-* comments for all non-trivial implementation functions;
+* ~~~comments for all non-trivial implementation functions~~~;
 * clone via **libgit2**;
 * known clones / secondary remotes (`no_push`);
 * coloured, discoverable output via **woad** (not ready yet; will be by the
   time this cut lands);
+* thorough review of the implementation code (library API, **git-dopple**,
+  error paths, ownership, tests, and style) once v1.x is functionally
+  complete;
 * drop explicit **b64** locate once **pantheios-config** exports
   `find_dependency(b64)`;
 * packaging (vcpkg, Homebrew, APT) after a stable CMake install story;

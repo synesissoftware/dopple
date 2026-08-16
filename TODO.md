@@ -24,8 +24,7 @@
 * [ ] Drop explicit **b64** `find_package` / locate once **pantheios** exports `find_dependency(b64)` (organisational package-interop initiative);
 * [x] ~~~Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**)~~~ - ✅;
 * [x] ~~~Command-line options that override owner-translations (`--translate` / `-t`)~~~ - ✅;
-* [x] ~~~Thorough review of the implementation code (library API, **git-dopple**, error paths, ownership, tests, and style) before clone~~~ - ✅;
-* [ ] Comments for all non-trivial implementation functions;
+* [x] ~~~Comments for all non-trivial implementation functions~~~ - ✅;
 * [ ] Clone via **libgit2**;
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);
 * [ ] Coloured, highly discoverable CLI output via **woad** (not ready yet; will be by the time this cut lands);
@@ -33,6 +32,7 @@
 * [ ] Use **Pantheios** for diagnostic logging beyond process identity / init;
 * [ ] Add and apply **Pantheios.Extras.AtExit** when it becomes available;
 * [ ] Adopt **libCLImate** after the first **CLASP**-based CLI cut;
+* [ ] Thorough review of the implementation code (library API, **git-dopple**, error paths, ownership, tests, and style) once v1.x is functionally complete;
 * [ ] Add **CI** workflows (`ci.yml` / `ci-cell.yml`) once the dependency install story is settled;
 * [ ] Verify install on Linux, macOS, and Windows;
 * [ ] **Meson** build (post-v1; **CMake** only for now);
@@ -66,7 +66,7 @@
 * [ ] Discuss committing **.cursor/** and **scripts/** (deferred until after v0.1);
 * [ ] Manually propagate local C/C++ block-header casing rule (**.cursor/rules/local-c-cpp-block-headers.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
 * [ ] Manually propagate local C/C++ type-bound declarator rule for `*` / `&` / `&&` (**.cursor/rules/local-c-cpp-local-declarators.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
-* [ ] Manually propagate local west-`const` pointer rule (**.cursor/rules/local-c-cpp-west-const.mdc**) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
+* [ ] Manually propagate local west-`const` / west-`volatile` / west-`mutable` rule (**.cursor/rules/local-c-cpp-west-const.mdc**: west on pointers; `const` first on genuine constants; east-`const` on ordinary const locals) into the upstream freelibs/SISTrS rulesbase (prefer shared **c-cpp-standards.mdc**), then drop or thin the local elaboration after sync;
 * [ ] Manually propagate local unit-test function naming rule (**.cursor/rules/local-c-cpp-test-function-names.mdc**: `TEST_` prefix; SHOUTING parts except construct names / language identifiers) into the upstream freelibs/SISTrS rulesbase (prefer shared **test-standards.mdc**), then drop or thin the local elaboration after sync;
 
 

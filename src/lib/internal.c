@@ -56,6 +56,9 @@
  * helpers
  */
 
+/** Map **cstring** success / OOM / other onto the corresponding dopple
+ * code.
+ */
 dopple_rc_t
 dopple_map_cstring_rc_(
     CSTRING_RC rc

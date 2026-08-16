@@ -141,7 +141,7 @@ option(USE_UNIXEM "On Windows, use UNIXem to synthesise a Unix flavour" OFF)
 # - CLASP;
 # - collect-c;
 # - cstring;
-# - Diagnosticism;
+# - Diagnosticism (PRIVATE on git-dopple only; do not PUBLIC-link on libdopple);
 # - libgit2;
 # - Pantheios;
 # - Pantheios.Extras.Main;
@@ -453,7 +453,6 @@ target_link_libraries(dopple
 		2be::core
 		collect-c::core
 		cstring::core
-		Diagnosticism::core
 		PkgConfig::LIBGIT2
 		recls::core
 		shwild::core

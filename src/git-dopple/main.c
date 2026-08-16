@@ -41,7 +41,7 @@
 
 /** @file src/git-dopple/main.c
  *
- * @brief [C] Entry point for the git-dopple program (Pantheios.Extras.Main).
+ * @brief [C] Entry point for git-dopple (Pantheios.Extras.Main).
  */
 
 
@@ -86,7 +86,7 @@
 #define USAGE                   TOOLNAME " [ ... flags/options ... ] [ <repository> ]"
 
 
-static clasp_alias_t const Aliases[] = {
+static const clasp_alias_t Aliases[] = {
 
     CLASP_GAP_SECTION("standard flags:"),
 
@@ -105,6 +105,7 @@ static clasp_alias_t const Aliases[] = {
  * functions
  */
 
+/** Release every heap object owned by a `run()` invocation. */
 static
 void
 destroy_run_state_(
@@ -124,6 +125,12 @@ destroy_run_state_(
     cstring_destroy(spec);
 }
 
+/** Print one compiler-style `file:line[:offset]: detail` line.
+ *
+ * Line is omitted when unknown (0); offset is omitted unless both line
+ * and offset are known. There is no second `DOPPLE_RC_CONFIG_ERROR`
+ * envelope.
+ */
 static
 void
 report_config_error_(
@@ -185,6 +192,7 @@ report_config_error_(
     }
 }
 
+/** True when @a arg resolved to `--translate` (`-t` included). */
 static
 int
 is_translate_option_(
@@ -197,6 +205,12 @@ is_translate_option_(
     return n == arg->resolvedName.len && 0 == strncmp(arg->resolvedName.ptr, name, n);
 }
 
+/** Apply each `--translate` / `-t` `owner=remote` over loaded config.
+ *
+ * Walks `args->flagsAndOptions` in order. Does not call
+ * `clasp_useArgument` (that is done once in `main_clasp` before unused-
+ * flag reporting). Empty parts or a missing `=` are invalid.
+ */
 static
 int
 apply_cli_translations_(
@@ -272,6 +286,8 @@ apply_cli_translations_(
     return EXIT_SUCCESS;
 }
 
+/** Infer URI and remote, apply translations, print them; clone is not done.
+ */
 static
 int
 run(const clasp_arguments_t* args)
@@ -418,6 +434,8 @@ run(const clasp_arguments_t* args)
  * main
  */
 
+/** Standard flags, mark `--translate` used, require one repository value.
+ */
 static
 int
 main_clasp(clasp_arguments_t const* args)
@@ -458,6 +476,11 @@ main_clasp(clasp_arguments_t const* args)
 
 
     /* handle application-specific flags/options */
+
+    /* Mark `--translate` used here so `clasp_reportUnusedFlagsAndOptions`
+     * does not treat it as unknown. Do not call `clasp_useArgument`
+     * again in `apply_cli_translations_` (CLASP: "argument already used").
+     */
 
     {
         size_t i;
@@ -523,6 +546,7 @@ main_clasp(clasp_arguments_t const* args)
     return run(args);
 }
 
+/** Parse argv with **CLASP** and invoke `main_clasp`. */
 static
 int
 main_pantheios(int argc, char* argv[])
@@ -534,6 +558,8 @@ main_pantheios(int argc, char* argv[])
     return clasp_main_invoke(argc, argv, main_clasp, TOOLNAME, Aliases, clflags, NULL);
 }
 
+/** Process identity and **Pantheios.Extras.Main** around the CLASP entry.
+ */
 int main(int argc, char* argv[])
 {
     return pantheios_extras_main_invoke(argc, argv, main_pantheios, TOOLNAME, NULL);

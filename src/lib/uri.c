@@ -61,6 +61,7 @@
  * helpers
  */
 
+/** True for `A`–`Z` or `a`–`z` (drive-letter and localhost folding). */
 static
 int
 is_ascii_alpha_(
@@ -70,6 +71,7 @@ is_ascii_alpha_(
     return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
 }
 
+/** True when @a spec already contains a URI scheme separator. */
 static
 int
 has_uri_scheme_(
@@ -79,6 +81,7 @@ has_uri_scheme_(
     return NULL != strstr(spec, "://");
 }
 
+/** True for a Windows drive path (`C:...`), not scp-like `host:path`. */
 static
 int
 is_windows_drive_path_(
@@ -88,6 +91,7 @@ is_windows_drive_path_(
     return is_ascii_alpha_(spec[0]) && ':' == spec[1];
 }
 
+/** True for absolute, home, relative, UNC-ish, or Windows-drive paths. */
 static
 int
 is_local_path_(
@@ -107,6 +111,7 @@ is_local_path_(
     return is_windows_drive_path_(spec);
 }
 
+/** True for scp-like `[user@]host:path` (colon before any `/`). */
 static
 int
 is_scp_like_(
@@ -134,6 +139,7 @@ is_scp_like_(
     return colon < slash;
 }
 
+/** Case-insensitive match of a first path segment against `localhost`. */
 static
 int
 is_localhost_prefix_(
@@ -168,6 +174,7 @@ is_localhost_prefix_(
     return 1;
 }
 
+/** True when the first `/`-separated segment looks like a DNS host. */
 static
 int
 first_segment_is_host_(
@@ -203,6 +210,7 @@ first_segment_is_host_(
     return saw_dot;
 }
 
+/** Copy @a spec unchanged into @a dest. */
 static
 dopple_rc_t
 assign_spec_(
@@ -213,6 +221,7 @@ assign_spec_(
     return dopple_map_cstring_rc_(cstring_assign(dest, spec));
 }
 
+/** Prefix `https://` onto a succinct `host/path` specification. */
 static
 dopple_rc_t
 assign_https_(
@@ -235,6 +244,8 @@ assign_https_(
  * API
  */
 
+/** Infer a clone URI: leave schemes, scp, and local paths; else `https://`.
+ */
 dopple_rc_t
 dopple_infer_clone_uri(
     const char* spec

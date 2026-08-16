@@ -56,12 +56,14 @@
  * API
  */
 
+/** Composite version (see @c DOPPLE_VER in the public header). */
 unsigned
 dopple_version(void)
 {
     return (unsigned)DOPPLE_VER;
 }
 
+/** Enumerator name for @a rc; unknown values yield `"(unrecognised)"`. */
 const char*
 dopple_rc_toString(
     dopple_rc_t rc

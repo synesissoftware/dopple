@@ -61,6 +61,7 @@
  * helpers
  */
 
+/** Write the default remote name (`origin`) used when no owner is found. */
 static
 dopple_rc_t
 assign_origin_(
@@ -70,6 +71,7 @@ assign_origin_(
     return dopple_map_cstring_rc_(cstring_assign(dest, DOPPLE_DEFAULT_REMOTE_NAME));
 }
 
+/** True when @a spec already contains a URI scheme separator. */
 static
 int
 has_uri_scheme_(
@@ -79,6 +81,7 @@ has_uri_scheme_(
     return NULL != strstr(spec, "://");
 }
 
+/** True for a `file:` URI (local clone → remote `origin`). */
 static
 int
 is_file_scheme_(
@@ -88,6 +91,7 @@ is_file_scheme_(
     return 0 == strncmp(spec, "file:", 5);
 }
 
+/** True for `A`–`Z` or `a`–`z` (Windows drive vs scp colon). */
 static
 int
 is_ascii_alpha_(
@@ -97,6 +101,7 @@ is_ascii_alpha_(
     return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
 }
 
+/** True for absolute, home, relative, UNC-ish, or Windows-drive paths. */
 static
 int
 is_local_path_(
@@ -111,6 +116,11 @@ is_local_path_(
     return is_ascii_alpha_(spec[0]) && ':' == spec[1];
 }
 
+/** Take the first path segment of a `host/owner/repo` form as the owner.
+ *
+ * Leading slashes are skipped. A missing second segment, or a rest that is
+ * only `?`/`#`, yields `origin`.
+ */
 static
 dopple_rc_t
 assign_owner_from_path_(
@@ -153,6 +163,7 @@ assign_owner_from_path_(
     return dopple_map_cstring_rc_(cstring_assignLen(dest, path, (size_t)(slash - path)));
 }
 
+/** Return the path after `scheme://[userinfo@]host/` in a URI. */
 static
 const char*
 path_after_authority_(
@@ -186,6 +197,7 @@ path_after_authority_(
     return slash + 1;
 }
 
+/** Return the path after the colon in an scp-like `[user@]host:path`. */
 static
 const char*
 path_after_scp_colon_(
@@ -218,6 +230,7 @@ path_after_scp_colon_(
  * API
  */
 
+/** Infer the remote from the repository owner; local/`file:` → `origin`. */
 dopple_rc_t
 dopple_infer_remote_name(
     const char* spec
