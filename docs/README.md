@@ -10,11 +10,12 @@
 
 ## Status
 
-**0.0.4** infers the primary remote name from the repository owner (e.g.
-`synesissoftware` from `github.com/synesissoftware/xqsr3`). Local paths and
-`file:` URIs keep Git’s default `origin`. Owner-translations from
-**~/.sis_dopple** and CLI overrides are not applied yet. Clone is not
-implemented; **git-dopple** prints the inferred URI and remote name.
+**0.0.5** applies owner-translations from **~/.sis_dopple** after inferring
+the remote name from the repository owner (e.g. `synesissoftware` → `ss`
+when configured). A missing config file is ignored; parse and validation
+failures report file, line, and column offset. Command-line overrides of
+those translations are not applied yet. Clone is not implemented;
+**git-dopple** prints the inferred URI and remote name.
 
 
 ## Intended product
@@ -31,9 +32,14 @@ expanded as flags and behaviours land; **doc/git-dopple.1** is a skeleton
 from **0.0.1**. **.cursor/** and **scripts/** stay out of the published tree
 until after v0.1.
 
-Cut order from **0.0.4**:
+The user configuration file is **~/.sis_dopple** (TOML). This cut reads
+`[owner-translations]` as a table of strings (`owner = "remote-name"`);
+other top-level keys are ignored. A missing file is equivalent to an empty
+translation table. Matching is exact and case-sensitive. Parse and
+validation failures report file, line, and column offset.
 
-* **~/.sis_dopple** owner-translations;
+Cut order from **0.0.5**:
+
 * command-line overrides of those translations;
 * clone via **libgit2**;
 * known clones / secondary remotes (`no_push`);

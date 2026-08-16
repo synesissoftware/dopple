@@ -102,6 +102,86 @@ static clasp_alias_t const Aliases[] = {
  */
 
 static
+void
+destroy_run_state_(
+    dopple_config_t*    cfg
+,   cstring_t*          cfgpath
+,   cstring_t*          name
+,   cstring_t*          remote
+,   cstring_t*          uri
+,   cstring_t*          spec
+)
+{
+    dopple_config_destroy(cfg);
+    cstring_destroy(cfgpath);
+    cstring_destroy(name);
+    cstring_destroy(remote);
+    cstring_destroy(uri);
+    cstring_destroy(spec);
+}
+
+static
+void
+report_config_error_(
+    clasp_slice_t           programName
+,   const dopple_config_t*  cfg
+,   const char*             path
+)
+{
+    const char* source  =   path;
+    const char* detail  =   dopple_rc_toString(DOPPLE_RC_CONFIG_ERROR);
+
+    if (NULL != cfg->error.source.ptr && '\0' != cfg->error.source.ptr[0])
+    {
+        source = cfg->error.source.ptr;
+    }
+
+    if (NULL == source || '\0' == source[0])
+    {
+        source = "<string>";
+    }
+
+    if (NULL != cfg->error.detail.ptr && '\0' != cfg->error.detail.ptr[0])
+    {
+        detail = cfg->error.detail.ptr;
+    }
+
+    if (0 != cfg->error.line && 0 != cfg->error.offset)
+    {
+        fprintf(
+            stderr
+        ,   "%.*s: %s:%d:%d: %s\n"
+        ,   SIS_DOTSTAR(programName)
+        ,   source
+        ,   cfg->error.line
+        ,   cfg->error.offset
+        ,   detail
+        );
+    }
+    else if (0 != cfg->error.line)
+    {
+        fprintf(
+            stderr
+        ,   "%.*s: %s:%d: %s\n"
+        ,   SIS_DOTSTAR(programName)
+        ,   source
+        ,   cfg->error.line
+        ,   detail
+        );
+    }
+    else
+    {
+        fprintf(
+            stderr
+        ,   "%.*s: %s: %s\n"
+        ,   SIS_DOTSTAR(programName)
+        ,   source
+        ,   detail
+        );
+    }
+}
+
+static
 int
 run(const clasp_arguments_t* args)
 {
@@ -112,7 +192,48 @@ run(const clasp_arguments_t* args)
         cstring_t           spec       = cstring_t_DEFAULT;
         cstring_t           uri        = cstring_t_DEFAULT;
         cstring_t           remote     = cstring_t_DEFAULT;
+        cstring_t           name       = cstring_t_DEFAULT;
+        cstring_t           cfgpath    = cstring_t_DEFAULT;
+        dopple_config_t     cfg        = dopple_config_t_DEFAULT;
         dopple_rc_t         rc;
+        dopple_rc_t         path_rc;
+
+        path_rc = dopple_config_default_path(&cfgpath);
+
+        if (DOPPLE_RC_SUCCESS == path_rc)
+        {
+            rc = dopple_config_load_from_file(&cfg, cfgpath.ptr);
+        }
+        else if (DOPPLE_RC_INVALID_ARGUMENT == path_rc)
+        {
+            rc = DOPPLE_RC_SUCCESS;
+        }
+        else
+        {
+            rc = path_rc;
+        }
+
+        if (DOPPLE_RC_CONFIG_ERROR == rc)
+        {
+            report_config_error_(args->programName, &cfg, cfgpath.ptr);
+
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
+
+            return EXIT_FAILURE;
+        }
+
+        if (DOPPLE_RC_SUCCESS != rc)
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: out of memory\n"
+            ,   SIS_DOTSTAR(args->programName)
+            );
+
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
+
+            return EXIT_FAILURE;
+        }
 
         if (CSTRING_RC_SUCCESS != cstring_createLen(&spec, spec_slice.ptr, spec_slice.len))
         {
@@ -121,6 +242,8 @@ run(const clasp_arguments_t* args)
             ,   "%.*s: out of memory\n"
             ,   SIS_DOTSTAR(args->programName)
             );
+
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
 
             return EXIT_FAILURE;
         }
@@ -131,14 +254,13 @@ run(const clasp_arguments_t* args)
         {
             fprintf(
                 stderr
-            ,   "%.*s: failed to infer clone URI from '%s'\n"
+            ,   "%.*s: failed to infer clone URI from '%s': %s\n"
             ,   SIS_DOTSTAR(args->programName)
             ,   spec.ptr
+            ,   dopple_rc_toString(rc)
             );
 
-            cstring_destroy(&remote);
-            cstring_destroy(&uri);
-            cstring_destroy(&spec);
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
 
             return EXIT_FAILURE;
         }
@@ -149,25 +271,39 @@ run(const clasp_arguments_t* args)
         {
             fprintf(
                 stderr
-            ,   "%.*s: failed to infer remote name from '%s'\n"
+            ,   "%.*s: failed to infer remote name from '%s': %s\n"
             ,   SIS_DOTSTAR(args->programName)
             ,   spec.ptr
+            ,   dopple_rc_toString(rc)
             );
 
-            cstring_destroy(&remote);
-            cstring_destroy(&uri);
-            cstring_destroy(&spec);
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
+
+            return EXIT_FAILURE;
+        }
+
+        rc = dopple_translate_owner(&cfg, remote.ptr, &name);
+
+        if (DOPPLE_RC_SUCCESS != rc)
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: failed to apply owner-translations to '%s': %s\n"
+            ,   SIS_DOTSTAR(args->programName)
+            ,   remote.ptr
+            ,   dopple_rc_toString(rc)
+            );
+
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
 
             return EXIT_FAILURE;
         }
 
         fprintf(stdout, "%s\n", uri.ptr);
-        fprintf(stdout, "remote: %s\n", remote.ptr);
+        fprintf(stdout, "remote: %s\n", name.ptr);
         fflush(stdout);
 
-        cstring_destroy(&remote);
-        cstring_destroy(&uri);
-        cstring_destroy(&spec);
+        destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
     }
 
     fprintf(

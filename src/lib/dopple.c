@@ -62,6 +62,31 @@ dopple_version(void)
     return (unsigned)DOPPLE_VER;
 }
 
+const char*
+dopple_rc_toString(
+    dopple_rc_t rc
+)
+{
+    switch (rc)
+    {
+    case DOPPLE_RC_SUCCESS:
+
+        return "DOPPLE_RC_SUCCESS";
+    case DOPPLE_RC_INVALID_ARGUMENT:
+
+        return "DOPPLE_RC_INVALID_ARGUMENT";
+    case DOPPLE_RC_OUT_OF_MEMORY:
+
+        return "DOPPLE_RC_OUT_OF_MEMORY";
+    case DOPPLE_RC_CONFIG_ERROR:
+
+        return "DOPPLE_RC_CONFIG_ERROR";
+    default:
+
+        return "(unrecognised)";
+    }
+}
+
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

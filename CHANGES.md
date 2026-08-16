@@ -1,6 +1,15 @@
 # dopple - Changes <!-- omit in toc -->
 
 
+## 0.0.5 - 16th August 2026
+
+* Added owner-translations from **~/.sis_dopple** (`[owner-translations]` TOML table, via **tomlc17**); a missing file is ignored;
+* Parse/validation failures populate `dopple_config_t::error` (source, line, offset, detail) and **git-dopple** prints them in `file:line[:offset]` form;
+* Added `dopple_config_*()` and `dopple_translate_owner()`; **git-dopple** applies translations after inferring the remote name; CLI overrides are not applied yet;
+* Added `dopple_rc_toString()`;
+* Clone is still not implemented;
+
+
 ## 0.0.4 - 16th August 2026
 
 * Added `dopple_infer_remote_name()`: primary remote is the repository owner (e.g. `synesissoftware` from `github.com/synesissoftware/xqsr3`); local/`file:` forms yield `origin`;

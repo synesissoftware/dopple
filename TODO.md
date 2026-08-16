@@ -22,7 +22,7 @@
 * [x] ~~~URI scheme inference (succinct host/path arguments)~~~ - ✅;
 * [x] ~~~Remote-name inference from repository owner~~~ - ✅;
 * [ ] Drop explicit **b64** `find_package` / locate once **pantheios** exports `find_dependency(b64)` (organisational package-interop initiative);
-* [ ] Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**);
+* [x] ~~~Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**)~~~ - ✅;
 * [ ] Command-line options that override owner-translations;
 * [ ] Clone via **libgit2**;
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);

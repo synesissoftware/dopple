@@ -4,7 +4,7 @@
 ## Table of Contents <!-- omit in toc -->
 
 - [Introduction](#introduction)
-- [Required at 0.0.4](#required-at-004)
+- [Required at 0.0.5](#required-at-005)
   - [Installation by CMake](#installation-by-cmake)
     - [STLSoft](#stlsoft)
     - [2be](#2be)
@@ -34,7 +34,7 @@
 **dopple** is a C library and the **git-dopple** program, implemented under
 [**src/**](./src/) and [**include/dopple/**](./include/dopple/).
 
-At **0.0.4** **CMakeLists.txt** locates the packages below. **STLSoft** is
+At **0.0.5** **CMakeLists.txt** locates the packages below. **STLSoft** is
 located first so **STLSOFT** / **$ENV{STLSOFT}** wins over
 `find_dependency(STLSoft)` from other packages. **b64** is located
 immediately before **Pantheios** because the installed **pantheios** config
@@ -51,7 +51,7 @@ is required (header-only CMake package). **libgit2** is discovered via
 pkg-config. **tomlc17** is discovered as header + library.
 
 
-## Required at 0.0.4
+## Required at 0.0.5
 
 
 ### Installation by CMake
@@ -320,7 +320,7 @@ libgit2` succeeds.
 
 **tomlc17** is a TOML parser in C17, obtained from
 **https://github.com/cktan/tomlc17**. Upstream provides a Unix-oriented
-**Makefile** (no CMake package). It will be used to read **~/.sis_dopple**.
+**Makefile** (no CMake package). It is used to read **~/.sis_dopple**.
 
 Obtain, test, build, and install as follows (operator layout under
 **`~/dev/3pty`**):

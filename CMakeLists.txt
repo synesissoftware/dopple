@@ -4,7 +4,7 @@
 # Purpose:  Top-level CMake lists file for dopple
 #
 # Created:  15th August 2026
-# Updated:  15th August 2026
+# Updated:  16th August 2026
 #
 # ######################################################################## #
 
@@ -414,6 +414,7 @@ endif(UNIX)
 # common library
 
 add_library(dopple STATIC
+	src/lib/config.c
 	src/lib/dopple.c
 	src/lib/internal.c
 	src/lib/remote.c
@@ -431,6 +432,7 @@ target_include_directories(dopple
 	PUBLIC
 		$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
 		$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+	PRIVATE
 		${TOMLC17_INCLUDE_DIR}
 )
 
@@ -451,6 +453,7 @@ target_link_libraries(dopple
 		2be::core
 		collect-c::core
 		cstring::core
+		Diagnosticism::core
 		PkgConfig::LIBGIT2
 		recls::core
 		shwild::core
@@ -503,6 +506,48 @@ if(BUILD_TESTING)
 	)
 
 	add_test(NAME dopple_test COMMAND dopple_test)
+
+	# ##########################################
+	# dopple_test.unit.config.translate
+
+	add_executable(dopple_test.unit.config.translate
+		test/unit/test.unit.config.translate/entry.c
+	)
+
+	target_compile_options(dopple_test.unit.config.translate
+		PRIVATE
+			${DOPPLE_COMMON_COMPILE_OPTIONS_}
+	)
+
+	target_link_libraries(dopple_test.unit.config.translate
+		PRIVATE
+			dopple
+			xTests::core
+			$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+	)
+
+	add_test(NAME dopple_test.unit.config.translate COMMAND dopple_test.unit.config.translate)
+
+	# ##########################################
+	# dopple_test.unit.rc.tostring
+
+	add_executable(dopple_test.unit.rc.tostring
+		test/unit/test.unit.rc.tostring/entry.c
+	)
+
+	target_compile_options(dopple_test.unit.rc.tostring
+		PRIVATE
+			${DOPPLE_COMMON_COMPILE_OPTIONS_}
+	)
+
+	target_link_libraries(dopple_test.unit.rc.tostring
+		PRIVATE
+			dopple
+			xTests::core
+			$<$<STREQUAL:${STLSOFT_INCLUDE_DIR},>:STLSoft::STLSoft>
+	)
+
+	add_test(NAME dopple_test.unit.rc.tostring COMMAND dopple_test.unit.rc.tostring)
 
 	# ##########################################
 	# dopple_test.unit.remote.infer

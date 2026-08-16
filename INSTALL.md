@@ -10,7 +10,7 @@
 
 ## Requisites
 
-At **0.0.4** building **dopple** / **git-dopple** requires the packages
+At **0.0.5** building **dopple** / **git-dopple** requires the packages
 listed in [REQUISITES.md](./REQUISITES.md), including **STLSoft**, **CLASP**,
 **Diagnosticism**, **sistools-common-c**, **Pantheios**,
 **Pantheios.Extras.Main**, **libgit2**, **tomlc17**, and the remaining Synesis
