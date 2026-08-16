@@ -1,7 +1,7 @@
 .\" Copyright (c) 2026, Matthew Wilson and Synesis Information Systems
 .\"
-.\" Skeleton man page for git-dopple (0.0.5).
-.TH GIT-DOPPLE 1 "August 2026" "dopple 0.0.5" "User Commands"
+.\" Skeleton man page for git-dopple (0.0.6).
+.TH GIT-DOPPLE 1 "August 2026" "dopple 0.0.6" "User Commands"
 .SH NAME
 git-dopple \- a more capable git clone
 .SH SYNOPSIS
@@ -37,12 +37,22 @@ URIs use
 .B origin .
 Owner-translations from
 .B ~/.sis_dopple
-are then applied; command-line overrides of those translations are not
-applied in this release.
+are then applied. Repeatable
+.B \-\-translate
+/
+.B \-t
+options of the form
+.I owner=remote
+override those mappings (later occurrences replace earlier ones for the
+same owner).
 .PP
 Clone is not implemented in this release; the inferred clone URI and remote
 name are printed to standard output.
 .SH OPTIONS
+.TP
+.BR \-t ", " \-\-translate =\fIowner=remote\fR
+Override an owner-translation. Repeatable; the command line wins over
+.BR ~/.sis_dopple .
 .TP
 .BR \-\-help
 Display help and exit.

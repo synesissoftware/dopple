@@ -50,8 +50,8 @@
 #ifndef DOPPLE_DOCUMENTATION_SKIP_SECTION
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MAJOR       0
 # define DOPPLE_VER_DOPPLE_H_DOPPLE_MINOR       0
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    8
-# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        8
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_REVISION    9
+# define DOPPLE_VER_DOPPLE_H_DOPPLE_EDIT        9
 #endif /* !DOPPLE_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -92,7 +92,7 @@
 
 #define DOPPLE_VER_MAJOR        0
 #define DOPPLE_VER_MINOR        0
-#define DOPPLE_VER_PATCH        5
+#define DOPPLE_VER_PATCH        6
 #define DOPPLE_VER_ALPHABETA    0x41
 
 #define DOPPLE_VER \
@@ -248,8 +248,8 @@ dopple_infer_clone_uri(
  * `host/owner/repo` form (after scheme inference). scp-like SSH forms
  * (`[user@]host:owner/repo`) are treated the same. Local paths and
  * `file:` URIs yield @c DOPPLE_DEFAULT_REMOTE_NAME (`origin`). Apply
- * owner-translations from configuration afterwards with
- * @c dopple_translate_owner(); CLI overrides land in a later cut.
+ * owner-translations from configuration and CLI `--translate` afterwards
+ * with @c dopple_translate_owner().
  *
  * @param spec Repository specification. Must not be NULL or empty;
  * @param dest Destination string. Must not be NULL; must be initialised
@@ -366,10 +366,49 @@ dopple_config_load_from_string(
 ,   const char*         toml
 );
 
+/** Add or replace an owner-translation.
+ *
+ * If @a from is already present, @a to replaces the previous mapping
+ * (CLI overrides of configuration). Otherwise a new entry is appended.
+ *
+ * @param cfg Configuration to mutate. Must not be NULL;
+ * @param from Repository owner. Must not be NULL or empty;
+ * @param to Remote name. Must not be NULL or empty;
+ *
+ * @retval DOPPLE_RC_SUCCESS the mapping is stored;
+ * @retval DOPPLE_RC_INVALID_ARGUMENT an argument is invalid;
+ * @retval DOPPLE_RC_OUT_OF_MEMORY allocation failed;
+ */
+dopple_rc_t
+dopple_config_add_translation(
+    dopple_config_t*    cfg
+,   const char*         from
+,   const char*         to
+);
+
+/** Add or replace an owner-translation from an `owner=remote` specifier.
+ *
+ * @param cfg Configuration to mutate. Must not be NULL;
+ * @param spec Specifier of the form `owner=remote`. Must not be NULL;
+ *
+ * @retval DOPPLE_RC_SUCCESS the mapping is stored;
+ * @retval DOPPLE_RC_INVALID_ARGUMENT @a spec is NULL or not `owner=remote`
+ *   with non-empty parts;
+ * @retval DOPPLE_RC_OUT_OF_MEMORY allocation failed;
+ */
+dopple_rc_t
+dopple_config_add_translation_spec(
+    dopple_config_t*    cfg
+,   const char*         spec
+);
+
 /** Apply owner-translations to an inferred owner / remote name.
  *
  * Exact, case-sensitive match against @c cfg->translations[].from. If
  * @a cfg is empty or has no match, @a dest is set to @a owner unchanged.
+ * CLI `--translate` mappings should be added with
+ * @c dopple_config_add_translation() after loading configuration so they
+ * take precedence.
  *
  * @param cfg Loaded configuration. Must not be NULL;
  * @param owner Inferred owner or remote name. Must not be NULL or empty;

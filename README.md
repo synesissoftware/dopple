@@ -39,12 +39,12 @@ capably than stock `git clone`. Planned behaviours include:
 * coloured, highly discoverable output via **woad** (not ready yet; will be
   by the time that cut lands);
 
-This **0.0.5** cut infers the clone URI scheme and the primary remote name
+This **0.0.6** cut infers the clone URI scheme and the primary remote name
 from the repository owner, then applies owner-translations from
-**~/.sis_dopple** (e.g. `github.com/synesissoftware/xqsr3` → URI
+**~/.sis_dopple** and from repeatable `--translate` / `-t` `owner=remote`
+overrides (e.g. `github.com/synesissoftware/xqsr3` → URI
 `https://github.com/synesissoftware/xqsr3`, remote `ss` when configured).
-**git-dopple** prints both; clone behaviour and CLI translation overrides
-land in later cuts.
+**git-dopple** prints both; clone behaviour lands in a later cut.
 
 
 ## Documentation
@@ -83,7 +83,7 @@ Defect reports, feature requests, and pull requests are welcome on [the
 
 ### Dependencies
 
-At **0.0.5** **dopple** / **git-dopple** depend on:
+At **0.0.6** **dopple** / **git-dopple** depend on:
 
 * [**2be**](https://github.com/synesissoftware/2be);
 * [**b64**](https://github.com/synesissoftware/b64) — temporary explicit locate

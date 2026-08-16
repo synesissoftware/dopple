@@ -93,6 +93,10 @@ static clasp_alias_t const Aliases[] = {
     CLASP_FLAG(NULL, "--help", "displays this help and terminates"),
     CLASP_FLAG(NULL, "--version", "displays version information and terminates"),
 
+    CLASP_GAP_SECTION("owner-translations:"),
+
+    CLASP_OPTION("-t", "--translate", "override an owner-translation as owner=remote (repeatable)", NULL),
+
     CLASP_ALIAS_ARRAY_TERMINATOR
 };
 
@@ -183,6 +187,93 @@ report_config_error_(
 
 static
 int
+is_translate_option_(
+    const clasp_argument_t* arg
+)
+{
+    static const char       name[]  =   "--translate";
+    size_t const            n       =   sizeof(name) - 1;
+
+    return n == arg->resolvedName.len && 0 == strncmp(arg->resolvedName.ptr, name, n);
+}
+
+static
+int
+apply_cli_translations_(
+    const clasp_arguments_t*    args
+,   dopple_config_t*            cfg
+)
+{
+    size_t i;
+
+    for (i = 0; i < args->numFlagsAndOptions; ++i)
+    {
+        const clasp_argument_t* const opt = &args->flagsAndOptions[i];
+
+        if (!is_translate_option_(opt))
+        {
+            continue;
+        }
+
+        if (0 == opt->value.len)
+        {
+            fprintf(
+                stderr
+            ,   "%.*s: missing value for --translate; expected owner=remote\n"
+            ,   SIS_DOTSTAR(args->programName)
+            );
+
+            return EXIT_FAILURE;
+        }
+
+        {
+            cstring_t   spec    =   cstring_t_DEFAULT;
+            dopple_rc_t rc;
+
+            if (CSTRING_RC_SUCCESS != cstring_createLen(&spec, opt->value.ptr, opt->value.len))
+            {
+                fprintf(
+                    stderr
+                ,   "%.*s: out of memory\n"
+                ,   SIS_DOTSTAR(args->programName)
+                );
+
+                return EXIT_FAILURE;
+            }
+
+            rc = dopple_config_add_translation_spec(cfg, spec.ptr);
+            cstring_destroy(&spec);
+
+            if (DOPPLE_RC_INVALID_ARGUMENT == rc)
+            {
+                fprintf(
+                    stderr
+                ,   "%.*s: invalid --translate value '%.*s'; expected owner=remote\n"
+                ,   SIS_DOTSTAR(args->programName)
+                ,   SIS_DOTSTAR(opt->value)
+                );
+
+                return EXIT_FAILURE;
+            }
+
+            if (DOPPLE_RC_SUCCESS != rc)
+            {
+                fprintf(
+                    stderr
+                ,   "%.*s: out of memory\n"
+                ,   SIS_DOTSTAR(args->programName)
+                );
+
+                return EXIT_FAILURE;
+            }
+        }
+    }
+
+    return EXIT_SUCCESS;
+}
+
+static
+int
 run(const clasp_arguments_t* args)
 {
     /* handle values */
@@ -230,6 +321,13 @@ run(const clasp_arguments_t* args)
             ,   SIS_DOTSTAR(args->programName)
             );
 
+            destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
+
+            return EXIT_FAILURE;
+        }
+
+        if (EXIT_SUCCESS != apply_cli_translations_(args, &cfg))
+        {
             destroy_run_state_(&cfg, &cfgpath, &name, &remote, &uri, &spec);
 
             return EXIT_FAILURE;
@@ -361,9 +459,19 @@ main_clasp(clasp_arguments_t const* args)
 
     /* handle application-specific flags/options */
 
-    /*
-     ** TODO: handle the repository **
-     */
+    {
+        size_t i;
+
+        for (i = 0; i < args->numFlagsAndOptions; ++i)
+        {
+            const clasp_argument_t* const opt = &args->flagsAndOptions[i];
+
+            if (is_translate_option_(opt) && !clasp_argumentIsUsed(args, opt))
+            {
+                clasp_useArgument(args, opt);
+            }
+        }
+    }
 
 
     /* handle values */

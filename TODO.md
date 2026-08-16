@@ -23,7 +23,8 @@
 * [x] ~~~Remote-name inference from repository owner~~~ - ✅;
 * [ ] Drop explicit **b64** `find_package` / locate once **pantheios** exports `find_dependency(b64)` (organisational package-interop initiative);
 * [x] ~~~Owner-translations from **~/.sis_dopple** (TOML via **tomlc17**)~~~ - ✅;
-* [ ] Command-line options that override owner-translations;
+* [x] ~~~Command-line options that override owner-translations (`--translate` / `-t`)~~~ - ✅;
+* [ ] Thorough review of the implementation code (library API, **git-dopple**, error paths, ownership, tests, and style) before clone;
 * [ ] Clone via **libgit2**;
 * [ ] Known-clone discovery and secondary remotes (optional `no_push`);
 * [ ] Coloured, highly discoverable CLI output via **woad** (not ready yet; will be by the time this cut lands);

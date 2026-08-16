@@ -1,6 +1,13 @@
 # dopple - Changes <!-- omit in toc -->
 
 
+## 0.0.6 - 16th August 2026
+
+* Added **git-dopple** `--translate` / `-t` (`owner=remote`, repeatable); later occurrences replace earlier mappings for the same owner, and CLI mappings override **~/.sis_dopple**;
+* Added `dopple_config_add_translation()` and `dopple_config_add_translation_spec()`;
+* Clone is still not implemented;
+
+
 ## 0.0.5 - 16th August 2026
 
 * Added owner-translations from **~/.sis_dopple** (`[owner-translations]` TOML table, via **tomlc17**); a missing file is ignored;

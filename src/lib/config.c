@@ -519,6 +519,108 @@ dopple_config_load_from_string(
 }
 
 dopple_rc_t
+dopple_config_add_translation(
+    dopple_config_t*    cfg
+,   const char*         from
+,   const char*         to
+)
+{
+    size_t i;
+
+    if (NULL == cfg || NULL == from || '\0' == from[0] || NULL == to || '\0' == to[0])
+    {
+        return DOPPLE_RC_INVALID_ARGUMENT;
+    }
+
+    for (i = 0; i < cfg->n_translations; ++i)
+    {
+        const char* const existing = cfg->translations[i].from.ptr;
+
+        if (NULL != existing && 0 == strcmp(existing, from))
+        {
+            return dopple_map_cstring_rc_(cstring_assign(&cfg->translations[i].to, to));
+        }
+    }
+
+    {
+        dopple_owner_translation_t*     next;
+        dopple_owner_translation_t*     grown    =   (dopple_owner_translation_t*)realloc(
+            cfg->translations
+        ,   (cfg->n_translations + 1) * sizeof(dopple_owner_translation_t)
+        );
+        CSTRING_RC                      rc;
+
+        if (NULL == grown)
+        {
+            return DOPPLE_RC_OUT_OF_MEMORY;
+        }
+
+        cfg->translations = grown;
+        next = &cfg->translations[cfg->n_translations];
+        memset(next, 0, sizeof(*next));
+
+        rc = cstring_assign(&next->from, from);
+
+        if (CSTRING_RC_SUCCESS != rc)
+        {
+            return dopple_map_cstring_rc_(rc);
+        }
+
+        rc = cstring_assign(&next->to, to);
+
+        if (CSTRING_RC_SUCCESS != rc)
+        {
+            cstring_destroy(&next->from);
+
+            return dopple_map_cstring_rc_(rc);
+        }
+
+        ++cfg->n_translations;
+    }
+
+    return DOPPLE_RC_SUCCESS;
+}
+
+dopple_rc_t
+dopple_config_add_translation_spec(
+    dopple_config_t*    cfg
+,   const char*         spec
+)
+{
+    const char* eq;
+    size_t      from_len;
+
+    if (NULL == cfg || NULL == spec)
+    {
+        return DOPPLE_RC_INVALID_ARGUMENT;
+    }
+
+    eq = strchr(spec, '=');
+
+    if (NULL == eq || eq == spec || '\0' == eq[1])
+    {
+        return DOPPLE_RC_INVALID_ARGUMENT;
+    }
+
+    from_len = (size_t)(eq - spec);
+
+    {
+        cstring_t   from    =   cstring_t_DEFAULT;
+        dopple_rc_t rc;
+
+        if (CSTRING_RC_SUCCESS != cstring_createLen(&from, spec, from_len))
+        {
+            return DOPPLE_RC_OUT_OF_MEMORY;
+        }
+
+        rc = dopple_config_add_translation(cfg, from.ptr, eq + 1);
+        cstring_destroy(&from);
+
+        return rc;
+    }
+}
+
+dopple_rc_t
 dopple_translate_owner(
     const dopple_config_t*  cfg
 ,   const char*             owner

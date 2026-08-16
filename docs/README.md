@@ -10,12 +10,12 @@
 
 ## Status
 
-**0.0.5** applies owner-translations from **~/.sis_dopple** after inferring
+**0.0.6** applies owner-translations from **~/.sis_dopple** after inferring
 the remote name from the repository owner (e.g. `synesissoftware` → `ss`
-when configured). A missing config file is ignored; parse and validation
-failures report file, line, and column offset. Command-line overrides of
-those translations are not applied yet. Clone is not implemented;
-**git-dopple** prints the inferred URI and remote name.
+when configured), then applies repeatable `--translate` / `-t` `owner=remote`
+overrides so the command line wins. A missing config file is ignored; parse
+and validation failures report file, line, and column offset. Clone is not
+implemented; **git-dopple** prints the inferred URI and remote name.
 
 
 ## Intended product
@@ -38,9 +38,10 @@ other top-level keys are ignored. A missing file is equivalent to an empty
 translation table. Matching is exact and case-sensitive. Parse and
 validation failures report file, line, and column offset.
 
-Cut order from **0.0.5**:
+Cut order from **0.0.6**:
 
-* command-line overrides of those translations;
+* thorough review of the implementation code (library API, **git-dopple**,
+  error paths, ownership, tests, and style) before clone;
 * clone via **libgit2**;
 * known clones / secondary remotes (`no_push`);
 * coloured, discoverable output via **woad** (not ready yet; will be by the

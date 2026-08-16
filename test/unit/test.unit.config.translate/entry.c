@@ -1,7 +1,7 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/test.unit.config.translate/entry.c
  *
- * Purpose: Unit tests for owner-translations from configuration.
+ * Purpose: Unit tests for owner-translations from configuration and CLI.
  *
  * Created: 16th August 2026
  * Updated: 16th August 2026
@@ -72,6 +72,20 @@ static void TEST_dopple_translate_owner_NULL_cfg(void);
 static void TEST_dopple_translate_owner_NULL_owner(void);
 static void TEST_dopple_translate_owner_EMPTY_owner(void);
 static void TEST_dopple_translate_owner_NULL_dest(void);
+static void TEST_dopple_config_add_translation_NULL_cfg(void);
+static void TEST_dopple_config_add_translation_NULL_from(void);
+static void TEST_dopple_config_add_translation_EMPTY_from(void);
+static void TEST_dopple_config_add_translation_NULL_to(void);
+static void TEST_dopple_config_add_translation_EMPTY_to(void);
+static void TEST_dopple_config_add_translation_APPENDS(void);
+static void TEST_dopple_config_add_translation_REPLACES(void);
+static void TEST_dopple_config_add_translation_OVERRIDES_LOADED_MAPPING(void);
+static void TEST_dopple_config_add_translation_spec_NULL_cfg(void);
+static void TEST_dopple_config_add_translation_spec_NULL_spec(void);
+static void TEST_dopple_config_add_translation_spec_MISSING_EQUALS(void);
+static void TEST_dopple_config_add_translation_spec_EMPTY_OWNER(void);
+static void TEST_dopple_config_add_translation_spec_EMPTY_REMOTE(void);
+static void TEST_dopple_config_add_translation_spec_OWNER_EQ_REMOTE(void);
 static void TEST_dopple_config_load_from_string_EMPTY(void);
 static void TEST_dopple_config_load_from_string_MISSING_TABLE(void);
 static void TEST_dopple_config_load_from_string_MATCH(void);
@@ -133,6 +147,20 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_dopple_translate_owner_NULL_owner);
         XTESTS_RUN_CASE(TEST_dopple_translate_owner_EMPTY_owner);
         XTESTS_RUN_CASE(TEST_dopple_translate_owner_NULL_dest);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_NULL_cfg);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_NULL_from);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_EMPTY_from);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_NULL_to);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_EMPTY_to);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_APPENDS);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_REPLACES);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_OVERRIDES_LOADED_MAPPING);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_NULL_cfg);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_NULL_spec);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_MISSING_EQUALS);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_EMPTY_OWNER);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_EMPTY_REMOTE);
+        XTESTS_RUN_CASE(TEST_dopple_config_add_translation_spec_OWNER_EQ_REMOTE);
         XTESTS_RUN_CASE(TEST_dopple_config_load_from_string_EMPTY);
         XTESTS_RUN_CASE(TEST_dopple_config_load_from_string_MISSING_TABLE);
         XTESTS_RUN_CASE(TEST_dopple_config_load_from_string_MATCH);
@@ -575,5 +603,145 @@ static void TEST_dopple_config_default_path_UNDER_HOME(void)
     cstring_destroy(&dest);
 }
 
+static void TEST_dopple_config_add_translation_NULL_cfg(void)
+{
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation(NULL, "owner", "remote"));
+}
+
+static void TEST_dopple_config_add_translation_NULL_from(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation(&cfg, NULL, "remote"));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_EMPTY_from(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation(&cfg, "", "remote"));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_NULL_to(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation(&cfg, "owner", NULL));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_EMPTY_to(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation(&cfg, "owner", ""));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_APPENDS(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_SUCCESS, dopple_config_add_translation(&cfg, "synesissoftware", "ss"));
+    TEST_INT_EQ(1, (int)cfg.n_translations);
+
+    assert_translate_eq(&cfg, "synesissoftware", "ss");
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_REPLACES(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_SUCCESS, dopple_config_add_translation(&cfg, "synesissoftware", "ss"));
+    TEST_INT_EQ(DOPPLE_RC_SUCCESS, dopple_config_add_translation(&cfg, "synesissoftware", "sis"));
+    TEST_INT_EQ(1, (int)cfg.n_translations);
+
+    assert_translate_eq(&cfg, "synesissoftware", "sis");
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_OVERRIDES_LOADED_MAPPING(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(
+        DOPPLE_RC_SUCCESS
+    ,   dopple_config_load_from_string(
+            &cfg
+        ,   "[owner-translations]\n"
+            "synesissoftware = \"ss\"\n"
+        )
+    );
+    TEST_INT_EQ(DOPPLE_RC_SUCCESS, dopple_config_add_translation(&cfg, "synesissoftware", "sis"));
+    TEST_INT_EQ(1, (int)cfg.n_translations);
+
+    assert_translate_eq(&cfg, "synesissoftware", "sis");
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_spec_NULL_cfg(void)
+{
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation_spec(NULL, "owner=remote"));
+}
+
+static void TEST_dopple_config_add_translation_spec_NULL_spec(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation_spec(&cfg, NULL));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_spec_MISSING_EQUALS(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation_spec(&cfg, "owner"));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_spec_EMPTY_OWNER(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation_spec(&cfg, "=remote"));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_spec_EMPTY_REMOTE(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_INVALID_ARGUMENT, dopple_config_add_translation_spec(&cfg, "owner="));
+
+    dopple_config_destroy(&cfg);
+}
+
+static void TEST_dopple_config_add_translation_spec_OWNER_EQ_REMOTE(void)
+{
+    dopple_config_t cfg = dopple_config_t_DEFAULT;
+
+    TEST_INT_EQ(DOPPLE_RC_SUCCESS, dopple_config_add_translation_spec(&cfg, "synesissoftware=ss"));
+    TEST_INT_EQ(1, (int)cfg.n_translations);
+
+    assert_translate_eq(&cfg, "synesissoftware", "ss");
+
+    dopple_config_destroy(&cfg);
+}
+
 
 /* ///////////////////////////// end of file //////////////////////////// */
+
